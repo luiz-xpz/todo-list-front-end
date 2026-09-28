@@ -1,30 +1,42 @@
+/* StatCard.module.css — cartão de estatística: ícone em círculo, número
+ * grande e rótulo, tudo centralizado. */
+
+/* O cartão (as classes vêm do componente <Card>, este só ajusta o conteúdo). */
 .card {
   display: flex;
+  /* Empilha ícone, número e rótulo na vertical. */
   flex-direction: column;
+  /* Centraliza tudo na horizontal. */
   align-items: center;
   text-align: center;
   gap: var(--space-1);
 }
 
+/* O círculo do ícone. */
 .iconWrapper {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Círculo de 40px. */
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
   background: var(--background);
+  /* Cor padrão do ícone (a classe de tom, abaixo, sobrescreve). */
   color: var(--on-surface-muted);
 }
 
+/* O número grande (ex.: "12"). */
 .valor {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-2xl);
+  /* Altura de linha justa: número grande não precisa de espaço extra. */
   line-height: var(--leading-tight);
   color: var(--on-surface);
 }
 
+/* O texto que explica o número (ex.: "Pendentes"). */
 .label {
   font-size: var(--text-sm);
   color: var(--on-surface-muted);

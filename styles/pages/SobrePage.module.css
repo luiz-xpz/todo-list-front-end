@@ -1,18 +1,27 @@
+/* SobrePage.module.css — página "Sobre": cabeçalho, um cartão com a descrição,
+ * uma grade de "conceitos" e uma caixa de créditos. */
+
+/* A página inteira, centralizada e com largura limitada. */
 .wrapper {
+  /* Nunca mais larga que 680px (boa largura de leitura). */
   max-width: var(--container-narrow);
+  /* `0 auto`: centraliza o bloco horizontalmente. */
   margin: 0 auto;
   width: 100%;
   padding: var(--space-8) var(--space-4);
+  /* Empilha cabeçalho e cartão com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
+/* Bloco do título + subtítulo. */
 .cabecalho {
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
+/* Título da página. */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
@@ -20,38 +29,46 @@
   margin: 0;
   color: var(--text-heading);
 }
+/* Subtítulo, em cor secundária. */
 .subtitulo {
   color: var(--on-surface-muted);
   font-size: var(--text-lg);
   margin: 0;
 }
+/* O cartão principal: descrição, grade e créditos empilhados. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
+/* Parágrafo de apresentação. */
 .descricao {
   color: var(--on-surface-muted);
   font-size: var(--text-md);
+  /* Altura de linha maior: texto longo mais confortável de ler. */
   line-height: var(--leading-relaxed);
   margin: 0;
 }
+/* A grade dos conceitos. No celular: uma coluna (um embaixo do outro). */
 .grade {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
+/* Telas de 768px ou mais: vira uma grade de 2 colunas de largura igual. */
 @media (min-width: 768px) {
   .grade {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
 }
+/* Cada "cartinha" de conceito. */
 .item {
   background: var(--surface);
   border-radius: var(--radius-md);
   padding: var(--space-4);
 }
+/* O círculo do ícone. */
 .iconWrapper {
   display: inline-flex;
   align-items: center;
@@ -63,18 +80,21 @@
   color: var(--primary);
   margin-bottom: var(--space-2);
 }
+/* Título da cartinha (ex.: "Hooks"). `margin: 0 0 4px` = só 4px embaixo. */
 .itemTitulo {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
   font-size: var(--text-md);
   margin: 0 0 var(--space-1);
 }
+/* Texto da cartinha. */
 .itemDescricao {
   color: var(--on-surface-muted);
   font-size: var(--text-sm);
   margin: 0;
 }
 
+/* Caixa de créditos no fim do cartão. */
 .creditos {
   text-align: center;
   padding: var(--space-6);
@@ -83,15 +103,18 @@
   border-radius: var(--radius-md);
 }
 
+/* Cada linha de crédito, com 8px de espaço embaixo. */
 .creditosLinha {
   color: var(--on-surface-muted);
   margin: 0 0 var(--space-2);
 }
 
+/* `:last-child` = a ÚLTIMA linha não precisa do espaço embaixo. */
 .creditosLinha:last-child {
   margin-bottom: 0;
 }
 
+/* O nome do autor, destacado na cor da marca. */
 .creditosNome {
   color: var(--primary);
 }

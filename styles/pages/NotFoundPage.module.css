@@ -1,19 +1,28 @@
+/* NotFoundPage.module.css — página 404: um cartão centralizado com o código
+ * grande, título, descrição e botão. */
+
+/* Ocupa a área de conteúdo e centraliza o cartão no meio. */
 .wrapper {
+  /* Ocupa toda a altura que sobrar no layout. */
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* O cartão. */
 .card {
+  /* Nunca mais largo que 680px. */
   max-width: var(--container-narrow);
   text-align: center;
+  /* Empilha os elementos, centralizados, com espaço entre eles. */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
 }
 
+/* O "404" em destaque, na cor da marca. */
 .codigo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
@@ -21,12 +30,15 @@
   color: var(--primary);
 }
 
+/* "Página não encontrada". */
 .titulo {
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
   margin: 0;
 }
 
+/* Texto explicativo. `margin: 0 0 8px` = sem margem em cima/laterais e 8px
+ * embaixo (separa do botão). */
 .descricao {
   color: var(--on-surface-muted);
   margin: 0 0 var(--space-2);

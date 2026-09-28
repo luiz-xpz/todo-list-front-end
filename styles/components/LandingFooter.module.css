@@ -1,30 +1,40 @@
-.footer {
+/* LandingFooter.module.css — rodapé: marca, links rápidos e créditos, tudo
+ * centralizado. */
 
+/* O rodapé inteiro. */
+.footer {
+  /* Empilha marca, links e créditos, centralizados. */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
   text-align: center;
   padding: var(--space-8) var(--space-4);
+  /* Linha fina só EM CIMA, separando o rodapé do conteúdo. */
   border-top: 1px solid var(--outline);
 }
+/* A marca "ToDo List". */
 .marca {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   color: var(--on-surface);
 }
+/* Os links rápidos, lado a lado. */
 .nav {
   display: flex;
   gap: var(--space-4);
 }
+/* Cada link: discreto, sem sublinhado. */
 .link {
   color: var(--on-surface-muted);
   font-size: var(--text-sm);
   text-decoration: none;
 }
+/* No hover o link escurece. */
 .link:hover {
   color: var(--on-surface);
 }
+/* Linha de créditos (texto bem pequeno). */
 .copyright {
   color: var(--on-surface-muted);
   font-size: var(--text-xs);

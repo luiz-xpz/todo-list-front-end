@@ -1,3 +1,5 @@
+// Estilos do botão (CSS Module): `.button` (base), `.primary`/`.secondary`/
+// `.ghost`/`.danger` (variantes) e `.sm`/`.md`/`.lg` (tamanhos).
 import styles from '../styles/components/Button.module.css'
 
 /**
@@ -9,10 +11,14 @@ import styles from '../styles/components/Button.module.css'
  */
 function Button({ variant = 'primary', size = 'md', className = '', children, ...props }) {
   return (
+    // `styles[variant]` e `styles[size]` escolhem a classe pelo NOME recebido
+    // (ex.: variant="danger" → `styles.danger`). Depois vem a classe extra.
+    // `{...props}` repassa `type`, `onClick`, `disabled`, `aria-label`... ao <button>.
     <button
       className={`${styles.button} ${styles[variant]} ${styles[size]} ${className}`}
       {...props}
     >
+      {/* `children` é o conteúdo entre <Button> e </Button> (texto, ícone...). */}
       {children}
     </button>
   )

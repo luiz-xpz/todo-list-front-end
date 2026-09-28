@@ -3,8 +3,11 @@
  * outro arquivo importa de `tokens/` diretamente; todo componente consome via
  * `var(--nome-do-token)`.
  */
-@import './tokens/colors.css';
-@import './tokens/typography.css';
-@import './tokens/spacing.css';
-@import './tokens/effects.css';
-@import './tokens/breakpoints.css';
+
+/* `@import` traz o conteúdo de outro arquivo CSS para este. Cada arquivo abaixo
+ * declara um grupo de variáveis (tokens) do Design System. */
+@import './tokens/colors.css'; /* paleta de cores (clay) */
+@import './tokens/typography.css'; /* fontes, tamanhos e pesos */
+@import './tokens/spacing.css'; /* espaçamentos e larguras máximas */
+@import './tokens/effects.css'; /* raios, sombras, transições e reset global */
+@import './tokens/breakpoints.css'; /* pontos de quebra do layout responsivo */

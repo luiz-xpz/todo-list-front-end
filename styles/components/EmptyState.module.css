@@ -1,9 +1,16 @@
+/* EmptyState.module.css — o aviso "não há nada aqui" (ou de erro): ícone em
+ * círculo, título, descrição e, opcionalmente, um botão — tudo centralizado. */
+
+/* Container do aviso inteiro. */
 .wrapper {
+  /* Empilha os elementos na vertical e os centraliza. */
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Centraliza também os textos. */
   text-align: center;
   gap: var(--space-2);
+  /* Espaço interno: 32px em cima/embaixo, 16px nas laterais. */
   padding: var(--space-8) var(--space-4);
   color: var(--on-surface-muted);
 }
@@ -15,8 +22,10 @@
  * já que não depende da diferença de tom entre as cores. */
 .iconWrapper {
   display: inline-flex;
+  /* Centraliza o ícone dentro do círculo. */
   align-items: center;
   justify-content: center;
+  /* Círculo de 56px (largura = altura + raio total). */
   width: 56px;
   height: 56px;
   border-radius: var(--radius-full);
@@ -25,20 +34,25 @@
   color: var(--on-surface-muted);
 }
 
+/* Título do aviso (ex.: "Nenhuma tarefa ainda"). */
 .title {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
   font-size: var(--text-md);
   color: var(--on-surface);
+  /* Remove a margem padrão do <h2>/<h3>. */
   margin: 0;
 }
 
+/* Texto explicativo abaixo do título. */
 .description {
   font-size: var(--text-sm);
   margin: 0;
+  /* Limita a largura para o texto não ficar numa linha longa demais. */
   max-width: 320px;
 }
 
+/* Botão opcional (ex.: "Tentar novamente"): um respiro acima dele. */
 .acao {
   margin-top: var(--space-2);
 }

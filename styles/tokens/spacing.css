@@ -5,19 +5,26 @@
  * desde a Fase 1, mesmo método (conjunto fechado, nunca um número solto
  * tipo `padding: 17px` inventado num componente).
  */
+
+/* `:root` é o elemento raiz da página (o <html>). Variáveis declaradas aqui
+ * ficam disponíveis em QUALQUER lugar do CSS, via `var(--nome)`. */
 :root {
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
+  /* Escala de espaços (margens, paddings, gaps). O número no nome é o
+   * múltiplo de 4px: `--space-2` = 2 × 4px = 8px. */
+  --space-1: 4px; /* respiro mínimo, entre um ícone e seu texto */
+  --space-2: 8px; /* espaço pequeno entre elementos muito próximos */
+  --space-3: 12px; /* espaço confortável dentro de itens de lista */
+  --space-4: 16px; /* espaço "padrão" entre blocos relacionados */
   --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
+  --space-6: 24px; /* respiro interno de cards */
+  --space-8: 32px; /* separação entre seções de uma página */
   --space-10: 40px;
   --space-12: 48px;
-  --space-16: 64px;
+  --space-16: 64px; /* espaços grandes: topo/rodapé de seções da Landing */
   --space-20: 80px;
 
-  --container-max: 1200px;
-  --container-narrow: 680px;
+  /* Largura máxima do conteúdo em telas grandes (impede linhas de texto
+   * gigantes num monitor largo). */
+  --container-max: 1200px; /* páginas largas (Landing) */
+  --container-narrow: 680px; /* páginas de leitura/formulário (Tarefas, Painel) */
 }

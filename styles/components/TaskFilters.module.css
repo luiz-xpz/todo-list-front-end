@@ -1,35 +1,53 @@
+/* TaskFilters.module.css — caixa de busca com ícone de lupa + 3 seletores
+ * (status, prioridade, ordenação). */
+
+/* Container geral: busca em cima, seletores embaixo. */
 .wrapper {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
+/* Envolve o campo de busca e a lupa. `position: relative` transforma este
+ * elemento na REFERÊNCIA para posicionar a lupa (`absolute`) dentro dele. */
 .buscaWrapper {
   position: relative;
 }
 
+/* A lupa, desenhada POR CIMA do campo, à esquerda. */
 .buscaIcon {
+  /* `absolute`: posicionada por coordenadas dentro de `.buscaWrapper`. */
   position: absolute;
   left: 14px;
+  /* Truque de centralização vertical: desce 50% da altura do pai... */
   top: 50%;
+  /* ...e sobe metade da altura do próprio ícone. Resultado: centralizado. */
   transform: translateY(-50%);
   color: var(--on-surface-muted);
+  /* O clique "atravessa" a lupa e cai no campo de busca por baixo dela. */
   pointer-events: none;
 }
 
+/* O campo de busca. */
 .busca {
   width: 100%;
+  /* Recuo à esquerda para o texto digitado não ficar por cima da lupa. */
   padding-left: 40px;
 }
 
+/* Os 3 seletores. Mobile: uma coluna só (um embaixo do outro). */
 .selects {
+  /* CSS Grid: layout em grade. */
   display: grid;
+  /* `1fr` = uma coluna que ocupa todo o espaço. */
   grid-template-columns: 1fr;
   gap: var(--space-3);
 }
 
+/* Telas de 768px ou mais: os 3 seletores ficam lado a lado. */
 @media (min-width: 768px) {
   .selects {
+    /* `repeat(3, 1fr)` = 3 colunas de largura igual. */
     grid-template-columns: repeat(3, 1fr);
   }
 }

@@ -1,31 +1,41 @@
+/* TaskForm.module.css — formulário de criar/editar tarefa: título, uma linha
+ * com prioridade + prazo, mensagem de erro e botões. */
+
+/* O <form>: campos empilhados com espaço entre eles. */
 .formulario {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
+/* A linha com "Prioridade" e "Prazo". No celular ficam um embaixo do outro. */
 .linha {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
+/* Telas de 768px ou mais: passam a ficar LADO A LADO. */
 @media (min-width: 768px) {
   .linha {
     flex-direction: row;
   }
 
+  /* `.linha > *` = todo filho DIRETO de `.linha`. `flex: 1` faz cada um ocupar
+   * metade do espaço (larguras iguais). */
   .linha > * {
     flex: 1;
   }
 }
 
+/* Mensagem de erro geral do envio. */
 .erroGeral {
   color: var(--danger);
   font-size: var(--text-sm);
   margin: 0;
 }
 
+/* Botões do formulário, alinhados à direita. */
 .acoes {
   display: flex;
   justify-content: flex-end;

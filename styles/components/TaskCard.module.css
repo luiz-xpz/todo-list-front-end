@@ -1,52 +1,73 @@
+/* TaskCard.module.css — o cartão de uma tarefa: caixa de concluir, título,
+ * prioridade, prazo e botões de editar/excluir, mais os textos dos modais. */
+
+/* Sobrescreve o padding do `Card` (24px) para um cartão de lista mais compacto. */
 .card {
   padding: var(--space-4);
 }
 
+/* Aplicada quando a tarefa está concluída: o cartão inteiro fica "apagado". */
 .concluida {
   opacity: 0.6;
 }
 
+/* A linha principal: checkbox | informações | botões. */
 .linha {
   display: flex;
+  /* Alinha os três blocos ao centro na vertical. */
   align-items: center;
   gap: var(--space-4);
 }
 
+/* A caixinha de marcar (concluir/reabrir). */
 .checkbox {
+  /* Não encolhe quando o título é longo. */
   flex-shrink: 0;
   width: 20px;
   height: 20px;
+  /* Pinta o checkbox nativo com a cor da marca. */
   accent-color: var(--primary);
   border-radius: var(--radius-sm);
 }
 
+/* Bloco central: título + prioridade/prazo, empilhados. */
 .info {
+  /* `flex: 1` = ocupa todo o espaço que sobrar entre a caixinha e os botões. */
   flex: 1;
+  /* `min-width: 0` permite ao bloco ENCOLHER abaixo do tamanho do conteúdo; sem
+   * isso, um título muito longo empurraria os botões para fora do cartão. */
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
+/* Título da tarefa. */
 .titulo {
   font-size: var(--text-md);
   font-weight: var(--weight-medium);
   color: var(--on-surface);
+  /* Permite quebrar palavras longas em qualquer ponto (evita estourar o cartão). */
   overflow-wrap: anywhere;
 }
 
+/* Título de tarefa concluída: riscado e em cor apagada. `.concluida .titulo` =
+ * o `.titulo` que está DENTRO de um elemento `.concluida`. */
 .concluida .titulo {
   text-decoration: line-through;
   color: var(--on-surface-muted);
 }
 
+/* Linha com a prioridade e o prazo. */
 .meta {
   display: flex;
+  /* Se faltar espaço, os itens quebram para a linha de baixo. */
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
 }
 
+/* O prazo (ícone + data). */
 .prazo {
   display: inline-flex;
   align-items: center;
@@ -55,32 +76,40 @@
   color: var(--on-surface-muted);
 }
 
+/* O ícone do prazo não encolhe. */
 .prazo svg {
   flex-shrink: 0;
 }
 
+/* Prazo vencido: vermelho e mais forte. */
 .prazoAtrasado {
   color: var(--danger);
   font-weight: var(--weight-semibold);
 }
 
+/* Bloco dos botões (editar/excluir). */
 .acoes {
   display: flex;
   gap: var(--space-1);
+  /* Os botões nunca encolhem. */
   flex-shrink: 0;
 }
 
+/* Mensagem de erro de uma ação (concluir/excluir). */
 .erro {
   color: var(--danger);
   font-size: var(--text-sm);
+  /* Margem só em cima (`topo direita baixo esquerda` → 8px 0 0). */
   margin: var(--space-2) 0 0;
 }
 
+/* Texto do modal de confirmação de exclusão. */
 .confirmacaoTexto {
   color: var(--on-surface-muted);
   margin: 0;
 }
 
+/* Botões "Cancelar / Excluir" do modal, alinhados à direita. */
 .confirmacaoAcoes {
   display: flex;
   justify-content: flex-end;

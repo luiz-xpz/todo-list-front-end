@@ -1,34 +1,46 @@
+/* Badge.module.css — o "selinho" colorido (ex.: prioridade da tarefa). A base
+ * (`.badge`) dá a forma; cada tom (`.neutral`, `.primary`...) dá a cor. */
+
+/* Forma comum a todos os selinhos. */
 .badge {
+  /* Cabe no conteúdo (não ocupa a linha toda) e alinha o texto ao centro. */
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  /* Espaço interno pequeno: 3px em cima/embaixo, 12px nas laterais. */
   padding: 3px 12px;
+  /* Formato de pílula. */
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
 }
 
+/* Tom neutro: fundo claro com borda (não chama atenção — prioridade baixa). */
 .neutral {
   background: var(--surface);
   color: var(--on-surface-muted);
   border: 1px solid var(--outline);
 }
 
+/* Tom principal (coral). */
 .primary {
   background: var(--primary);
   color: var(--on-primary);
 }
 
+/* Tom secundário (sálvia). */
 .secondary {
   background: var(--secondary);
   color: var(--on-secondary);
 }
 
+/* Tom de perigo (vermelho suave). */
 .danger {
   background: var(--danger);
   color: var(--on-danger);
 }
 
+/* Tom de sucesso (verde). */
 .success {
   background: var(--success);
   color: var(--on-success);

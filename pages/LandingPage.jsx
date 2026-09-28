@@ -1,3 +1,5 @@
+// A Landing Page é montada juntando seções (componentes) prontas — cada uma
+// tem seu próprio arquivo, JSX e CSS.
 import { LandingBenefits } from '../components/LandingBenefits'
 import { LandingCTA } from '../components/LandingCTA'
 import { LandingFeatures } from '../components/LandingFeatures'
@@ -11,7 +13,11 @@ import { LandingHero } from '../components/LandingHero'
  */
 function LandingPage() {
   return (
+    // `<>...</>` é um "Fragment": agrupa vários elementos sem criar uma
+    // <div> extra no HTML (um componente só pode devolver UM elemento raiz).
     <>
+      {/* A ordem aqui é a ordem em que as seções aparecem na tela, de cima
+       * para baixo: capa → funcionalidades → benefícios → chamada final → rodapé. */}
       <LandingHero />
       <LandingFeatures />
       <LandingBenefits />

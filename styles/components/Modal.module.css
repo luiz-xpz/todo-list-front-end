@@ -1,16 +1,29 @@
+/* Modal.module.css — janela de diálogo por cima da página: fundo escurecido
+ * (overlay) + caixa central (dialog) com cabeçalho e conteúdo. */
+
+/* O "véu" escuro que cobre a tela toda por trás da caixa. */
 .overlay {
+  /* `fixed`: posição relativa à JANELA do navegador (não rola com a página). */
   position: fixed;
+  /* `inset: 0` = top/right/bottom/left iguais a 0: cobre a tela inteira. */
   inset: 0;
+  /* Preto com 60% de opacidade: escurece o que está atrás. */
   background: rgba(0, 0, 0, 0.6);
+  /* Desfoca levemente o conteúdo atrás, reforçando o foco no modal. */
   backdrop-filter: blur(2px);
+  /* Flexbox para centralizar a caixa no meio da tela (vertical e horizontal). */
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Margem de segurança para a caixa não encostar nas bordas em telas pequenas. */
   padding: var(--space-4);
+  /* Camada alta: fica por cima de header, sidebar e do resto da página. */
   z-index: 100;
 }
 
+/* A caixa do diálogo. */
 .dialog {
+  /* Ocupa toda a largura disponível, mas nunca passa de 420px. */
   width: 100%;
   max-width: 420px;
   background: var(--surface-raised);
@@ -18,39 +31,49 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: var(--space-6);
+  /* Empilha cabeçalho e conteúdo, com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
+/* Linha do topo: título à esquerda, botão de fechar à direita. */
 .header {
   display: flex;
   align-items: center;
+  /* Empurra título e botão para as duas pontas. */
   justify-content: space-between;
   gap: var(--space-4);
 }
 
+/* Título do modal. */
 .title {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-md);
+  /* Remove a margem padrão do <h2>. */
   margin: 0;
 }
 
+/* Botãozinho redondo de fechar (X). */
 .closeButton {
+  /* Remove a aparência nativa do <button> para usarmos a nossa. */
   appearance: none;
   background: var(--surface);
   border: 1px solid var(--outline);
   color: var(--on-surface);
+  /* Círculo de 32px. */
   width: 32px;
   height: 32px;
   border-radius: var(--radius-full);
   cursor: pointer;
+  /* Centraliza o ícone dentro do círculo. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
+/* No hover, o fundo escurece um pouco. */
 .closeButton:hover {
   background: var(--outline);
 }

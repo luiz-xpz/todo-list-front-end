@@ -1,34 +1,46 @@
+/* LoginForm.module.css — o cartão do formulário de login: título, campos,
+ * mensagem de erro e links de rodapé. */
+
+/* O cartão do formulário. */
 .card {
+  /* Ocupa a largura disponível, mas nunca passa de 380px. */
   width: 100%;
   max-width: 380px;
+  /* Empilha título, formulário e rodapé com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
+/* Título "Entrar". */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-xl);
   text-align: center;
+  /* Remove a margem padrão do <h1>. */
   margin: 0;
   color: var(--text-heading);
 }
+/* O <form>: campos empilhados com espaço entre eles. */
 .formulario {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
+/* Mensagem de erro do formulário (ex.: "E-mail ou senha incorretos."). */
 .erroGeral {
   color: var(--danger);
   font-size: var(--text-sm);
   margin: 0;
 }
+/* Rodapé do cartão ("Não tem conta? Cadastre-se"). */
 .rodape {
   text-align: center;
   font-size: var(--text-sm);
   color: var(--on-surface-muted);
   margin: 0;
 }
+/* Links dentro do rodapé. `.rodape a` = todo <a> dentro de `.rodape`. */
 .rodape a {
   color: var(--text-link);
 }
@@ -37,10 +49,13 @@
 }
 
 
+/* SEM USO no momento: estilo de uma caixinha de "dados de demonstração"
+ * (borda tracejada) que existiu no login e foi removida do JSX. */
 .demo {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  /* Borda TRACEJADA, para parecer uma nota/aviso. */
   border: 1px dashed var(--outline);
   border-radius: var(--radius-md);
   padding: var(--space-3);

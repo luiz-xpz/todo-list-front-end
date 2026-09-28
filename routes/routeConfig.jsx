@@ -1,6 +1,9 @@
+// Layouts ("molduras") que envolvem as páginas de cada ramo de rotas.
 import { AuthenticatedLayout } from '../components/AuthenticatedLayout'
 import { PublicLayout } from '../components/PublicLayout'
+// Tela mostrada quando qualquer componente de uma rota lança um erro.
 import { RouteErrorBoundary } from '../components/RouteErrorBoundary'
+// Páginas — cada uma é o conteúdo principal de uma URL.
 import { AnalyticsPage } from '../pages/AnalyticsPage'
 import { CadastroPage } from '../pages/CadastroPage'
 import { DashboardPage } from '../pages/DashboardPage'
@@ -8,8 +11,9 @@ import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { RecuperarSenhaPage } from '../pages/RecuperarSenhaPage'
-import { Sobre } from '../pages/Sobre'
+import { SobrePage } from '../pages/SobrePage'
 import { TasksPage } from '../pages/TasksPage'
+// Guarda que só deixa passar quem está logado.
 import { RequireAuth } from './guards/RequireAuth'
 
 /**
@@ -30,23 +34,33 @@ import { RequireAuth } from './guards/RequireAuth'
  * "/alguma-coisa-errada" seria uma tentativa de rota autenticada).
  */
 const routeConfig = [
+  // ---- Ramo PÚBLICO: qualquer pessoa acessa, logada ou não ----
   {
+    // Sem `path`: este objeto é só uma "casca" (layout) — ele não tem URL
+    // própria, apenas envolve as rotas filhas com o Header + rodapé.
     element: <PublicLayout />,
+    // Se algo der erro em qualquer filha, mostra a tela amigável de erro.
     errorElement: <RouteErrorBoundary />,
     children: [
       { path: '/', element: <LandingPage /> },
       { path: '/login', element: <LoginPage /> },
       { path: '/cadastro', element: <CadastroPage /> },
       { path: '/recuperar-senha', element: <RecuperarSenhaPage /> },
-      { path: '/sobre', element: <Sobre /> },
+      { path: '/sobre', element: <SobrePage /> },
+      // `*` casa com QUALQUER URL que nenhuma rota acima reconheceu → 404.
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+
+  // ---- Ramo PRIVADO: só quem está logado ----
   {
+    // Guarda sem `path`: toda rota dentro dele passa antes pela pergunta
+    // "essa pessoa está logada?". Se não estiver, vai para /login.
     element: <RequireAuth />,
     errorElement: <RouteErrorBoundary />,
     children: [
       {
+        // Segunda casca (layout com Sidebar) aninhada dentro da guarda.
         element: <AuthenticatedLayout />,
         children: [
           { path: '/dashboard', element: <DashboardPage /> },

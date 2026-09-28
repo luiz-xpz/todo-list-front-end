@@ -1,9 +1,14 @@
+/* Select.module.css — estilos da caixa de seleção (<Select>). Segue o mesmo
+ * padrão visual do `Input`, para os dois parecerem da mesma família. */
+
+/* Container do conjunto rótulo + seleção + erro, empilhados na vertical. */
 .field {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
+/* Texto do rótulo (ex.: "Prioridade"). */
 .label {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -22,21 +27,26 @@
   font-family: var(--font-body);
 }
 
+/* As opções da lista suspensa: garantem fundo e texto legíveis (alguns
+ * navegadores não herdam as cores do `<select>`). */
 .select option {
   background: var(--surface);
   color: var(--on-surface);
 }
 
+/* Em foco: troca o contorno padrão por um anel colorido de 2px. */
 .select:focus {
   outline: none;
   border-color: transparent;
   box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
+/* Aplicada pelo componente quando há erro: borda vermelha. */
 .selectError {
   border-color: var(--danger);
 }
 
+/* Mensagem de erro exibida abaixo do campo. */
 .errorText {
   font-size: var(--text-xs);
   color: var(--danger);

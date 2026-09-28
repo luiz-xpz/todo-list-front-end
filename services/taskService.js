@@ -1,5 +1,7 @@
+// Ferramentas do "banco falso" (localStorage) e do atraso de rede simulado.
 import { delay, generateId, readCollection, writeCollection } from './mockStorage'
 
+// Nome da coleção (a "tabela") onde as tarefas ficam guardadas.
 const COLECAO = 'tasks'
 
 /**
@@ -50,6 +52,7 @@ const tasksFixture = [
     titulo: 'Comprar presente de aniversário',
     status: 'pendente',
     prioridade: 'baixa',
+    // Sem prazo definido.
     prazo: null,
     criadoEm: '2026-01-03T14:00:00.000Z',
     atualizadoEm: '2026-01-03T14:00:00.000Z',
@@ -59,6 +62,7 @@ const tasksFixture = [
     id: 'task-4',
     usuarioId: 'usuario-1',
     titulo: 'Enviar relatório mensal',
+    // Já concluída: tem `concluidoEm` preenchido (alimenta o Analytics).
     status: 'concluida',
     prioridade: 'alta',
     prazo: '2026-01-04',
@@ -68,27 +72,35 @@ const tasksFixture = [
   },
 ]
 
+// Lê TODAS as tarefas de TODOS os usuários (semeando a fixture no primeiro
+// acesso). Função interna: quem está fora deste arquivo usa `listarPorUsuario`.
 function getAll() {
   return readCollection(COLECAO, tasksFixture)
 }
 
+// Devolve só as tarefas do usuário informado — cada pessoa vê apenas as suas.
 async function listarPorUsuario(usuarioId) {
   await delay(300)
   return getAll().filter((task) => task.usuarioId === usuarioId)
 }
 
+// Cria uma tarefa nova. `dados` traz título, prioridade, prazo e `usuarioId`;
+// o resto (id, status, datas) é definido aqui dentro, nunca pelo formulário.
 async function criar(dados) {
   await delay(400)
+  // Um único "agora" para as duas datas ficarem idênticas na criação.
   const agora = new Date().toISOString()
   const novaTask = {
     ...dados,
     id: generateId('task'),
+    // Toda tarefa nasce pendente.
     status: 'pendente',
     criadoEm: agora,
     atualizadoEm: agora,
     concluidoEm: null,
   }
 
+  // A nova vai no INÍCIO da lista (as mais recentes aparecem primeiro).
   writeCollection(COLECAO, [novaTask, ...getAll()])
   return novaTask
 }
@@ -101,6 +113,7 @@ async function criar(dados) {
 async function atualizar(id, dadosParciais) {
   await delay(300)
   const tasks = getAll()
+  // Posição da tarefa no array (`-1` quando não existe).
   const index = tasks.findIndex((task) => task.id === id)
 
   if (index === -1) {
@@ -108,13 +121,19 @@ async function atualizar(id, dadosParciais) {
   }
 
   const atual = tasks[index]
+  // "Vai concluir" = o patch pede `concluida` e ela ainda não estava.
   const vaiConcluir = dadosParciais.status === 'concluida' && atual.status !== 'concluida'
+  // "Vai reabrir" = o patch pede `pendente` e ela estava concluída.
   const vaiReabrir = dadosParciais.status === 'pendente' && atual.status === 'concluida'
 
   const atualizada = {
+    // Começa com tudo que já existia...
     ...atual,
+    // ...sobrescreve só os campos que vieram no patch...
     ...dadosParciais,
     atualizadoEm: new Date().toISOString(),
+    // ...e recalcula `concluidoEm`: agora se concluiu, `null` se reabriu, ou
+    // mantém o valor anterior se o status não mudou.
     concluidoEm: vaiConcluir
       ? new Date().toISOString()
       : vaiReabrir
@@ -122,12 +141,14 @@ async function atualizar(id, dadosParciais) {
         : atual.concluidoEm,
   }
 
+  // Copia o array (não mexe no original), troca a posição e grava.
   const proximas = [...tasks]
   proximas[index] = atualizada
   writeCollection(COLECAO, proximas)
   return atualizada
 }
 
+// Apaga uma tarefa pelo id. `filter` mantém todas EXCETO a do id informado.
 async function remover(id) {
   await delay(300)
   const tasks = getAll()
@@ -137,6 +158,7 @@ async function remover(id) {
   )
 }
 
+// Objeto que reúne as operações — é isto que hooks e páginas importam.
 const taskService = {
   listarPorUsuario,
   criar,

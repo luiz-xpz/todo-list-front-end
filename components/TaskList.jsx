@@ -1,12 +1,19 @@
+// Ícones dos dois estados vazios: prancheta (sem tarefas) e lupa cortada
+// (filtro sem resultado).
 import { ClipboardList, SearchX } from 'lucide-react'
 
 import { EmptyState } from './EmptyState'
 import { TaskCard } from './TaskCard'
+// Estilos exclusivos da lista (CSS Module).
 import styles from '../styles/components/TaskList.module.css'
 
-/** @param {{ tasks: object[], temFiltroAtivo: boolean, onAlterada: () => void }} props */
+/** Lista de tarefas. Decide sozinha entre mostrar os cartões ou uma mensagem
+ * de "vazio" — e escolhe QUAL mensagem conforme haja filtro ativo ou não.
+ * @param {{ tasks: object[], temFiltroAtivo: boolean, onAlterada: () => void }} props */
 function TaskList({ tasks, temFiltroAtivo, onAlterada }) {
+  // Lista vazia: mostra uma mensagem em vez de uma tela em branco.
   if (tasks.length === 0) {
+    // Há filtro/busca ativo → o vazio significa "nada combinou com o filtro".
     return temFiltroAtivo ? (
       <EmptyState
         icon={SearchX}
@@ -14,6 +21,7 @@ function TaskList({ tasks, temFiltroAtivo, onAlterada }) {
         description="Tente ajustar a busca ou os filtros."
       />
     ) : (
+      // Sem filtro → a pessoa realmente ainda não criou nenhuma tarefa.
       <EmptyState
         icon={ClipboardList}
         title="Nenhuma tarefa ainda"
@@ -22,6 +30,8 @@ function TaskList({ tasks, temFiltroAtivo, onAlterada }) {
     )
   }
 
+  // Há tarefas: um `TaskCard` para cada uma. `key` (id único) permite ao React
+  // reaproveitar corretamente cada cartão quando a lista muda.
   return (
     <div className={styles.lista}>
       {tasks.map((task) => (

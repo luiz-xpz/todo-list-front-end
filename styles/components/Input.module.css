@@ -1,29 +1,53 @@
+/* Input.module.css — estilos do campo de texto (<Input>): rótulo, caixa e
+ * mensagem de erro empilhados. */
+
+/* Container do conjunto rótulo + campo + erro. */
 .field {
+  /* Flexbox em coluna: os três filhos ficam um EMBAIXO do outro. */
   display: flex;
   flex-direction: column;
+  /* Espaço entre o rótulo, a caixa e a mensagem de erro. */
   gap: var(--space-2);
 }
+
+/* Texto do rótulo (ex.: "E-mail"). */
 .label {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
+  /* Cor secundária: o rótulo não deve competir com o que a pessoa digita. */
   color: var(--on-surface-muted);
 }
+
+/* A caixa de digitação em si. */
 .input {
   background: var(--surface);
+  /* Borda fina e discreta. */
   border: 1px solid var(--outline);
   color: var(--on-surface);
   border-radius: var(--radius-md);
+  /* Espaço interno: 12px em cima/embaixo, 16px nas laterais. */
   padding: 12px 16px;
   font-size: var(--text-base);
+  /* Campos de formulário NÃO herdam a fonte do resto da página por padrão,
+   * por isso a definimos explicitamente. */
   font-family: var(--font-body);
 }
+
+/* `::placeholder` = o texto-dica que aparece enquanto o campo está vazio. */
 .input::placeholder {color: var(--on-surface-muted);}
+
+/* Campo em foco (clicado ou alcançado com Tab): troca o contorno padrão do
+ * navegador por um anel colorido de 2px desenhado com `box-shadow`. */
 .input:focus {
   outline: none;
   border-color: transparent;
   box-shadow: 0 0 0 2px var(--focus-ring);
 }
+
+/* Aplicada pelo componente quando há erro: borda vermelha. */
 .inputError {border-color: var(--danger);}
+
+/* Mensagem de erro exibida abaixo do campo. */
 .errorText {
   font-size: var(--text-xs);
   color: var(--danger);

@@ -1,27 +1,40 @@
+/* RouteErrorBoundary.module.css — tela de "Algo deu errado", que ocupa a
+ * página inteira com um cartão centralizado. */
+
+/* Ocupa a altura toda da janela e centraliza o cartão no meio. */
 .wrapper {
+  /* Altura mínima = 100% da janela (`vh` = 1% da altura da janela). */
   min-height: 100vh;
+  /* Flexbox: centraliza o cartão na vertical e na horizontal. */
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Margem de segurança para o cartão não encostar nas bordas em celulares. */
   padding: var(--space-4);
 }
 
+/* O cartão com a mensagem. */
 .card {
+  /* Nunca passa da largura "estreita" do projeto (680px). */
   max-width: var(--container-narrow);
   text-align: center;
+  /* Empilha título, texto e botão, centralizados, com espaço entre eles. */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-4);
 }
 
+/* Título "Algo deu errado". */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-xl);
+  /* Remove a margem padrão do <h1>. */
   margin: 0;
 }
 
+/* Texto explicativo em cor secundária. */
 .descricao {
   color: var(--on-surface-muted);
   margin: 0;

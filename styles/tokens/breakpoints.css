@@ -7,7 +7,13 @@
  * valores abaixo são só a referência documentada; cada `@media` escreve o pixel
  * por extenso, sempre um destes dois.
  */
+
+/* Variáveis globais (aqui servem SÓ como documentação dos valores, pois não
+ * podem ser usadas dentro de `@media (...)`, como explicado acima). */
 :root {
+  /* A partir desta largura de tela o layout muda de "celular" para "tablet":
+   * ex.: Sidebar sai do rodapé e vira coluna lateral. */
   --breakpoint-tablet: 768px; /* usar em @media (min-width: 768px) */
+  /* A partir desta largura, o layout "desktop" ganha ainda mais espaço. */
   --breakpoint-desktop: 1024px; /* usar em @media (min-width: 1024px) */
 }

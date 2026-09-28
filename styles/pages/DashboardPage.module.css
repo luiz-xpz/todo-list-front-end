@@ -1,19 +1,28 @@
+/* DashboardPage.module.css — o painel: saudação, 4 cartões de resumo e o
+ * cartão "Próximas tarefas". */
+
+/* A página inteira, centralizada e com largura limitada. */
 .wrapper {
+  /* Nunca mais larga que 680px. */
   max-width: var(--container-narrow);
+  /* `0 auto`: centraliza o bloco horizontalmente. */
   margin: 0 auto;
   width: 100%;
   padding: var(--space-8) var(--space-4);
+  /* Empilha os blocos com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
 
+/* Bloco da saudação ("Olá, Fulano!" + subtítulo). */
 .cabecalho {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
+/* Título da página. */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
@@ -21,6 +30,7 @@
   margin: 0;
 }
 
+/* Subtítulo, em cor secundária. */
 .subtitulo {
   color: var(--on-surface-muted);
   margin: 0;
@@ -30,30 +40,37 @@
  * ganha a linha única a partir do tablet — mesmo padrão de
  * `LandingFeatures.module.css`. */
 .stats {
+  /* CSS Grid: layout em grade. */
   display: grid;
+  /* `repeat(2, 1fr)` = 2 colunas de largura igual. */
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-4);
 }
 
+/* Telas de 768px ou mais: os 4 cartões cabem numa única linha. */
 @media (min-width: 768px) {
   .stats {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
+/* O cartão "Próximas tarefas": cabeçalho + lista empilhados. */
 .proximasCard {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
+/* Linha do topo: título à esquerda, link "Ver todas" à direita. */
 .proximasCabecalho {
   display: flex;
   align-items: center;
+  /* Empurra título e link para as duas pontas. */
   justify-content: space-between;
   gap: var(--space-4);
 }
 
+/* Título "Próximas tarefas". */
 .proximasTitulo {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
@@ -61,6 +78,7 @@
   margin: 0;
 }
 
+/* Link "Ver todas →" (sem sublinhado até passar o mouse). */
 .verTodas {
   color: var(--primary);
   font-size: var(--text-sm);
@@ -72,7 +90,9 @@
   text-decoration: underline;
 }
 
+/* A lista (<ul>) de próximas tarefas. */
 .proximasLista {
+  /* Remove bolinhas e recuo padrão. */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -81,6 +101,7 @@
   gap: var(--space-3);
 }
 
+/* Cada linha: prioridade | título | prazo. */
 .proximaItem {
   display: flex;
   align-items: center;
@@ -90,27 +111,38 @@
   border-radius: var(--radius-md);
 }
 
+/* Título da tarefa: ocupa o espaço que sobrar e, se for longo demais, é cortado
+ * com "..." em vez de quebrar a linha. */
 .proximaTitulo {
+  /* `flex: 1` = ocupa todo o espaço restante entre badge e prazo. */
   flex: 1;
+  /* `min-width: 0` permite ao item encolher abaixo do tamanho do texto (necessário
+   * para o corte com reticências funcionar dentro de um flexbox). */
   min-width: 0;
+  /* As 3 linhas abaixo juntas = "texto em UMA linha; o que passar do espaço
+   * é escondido e termina com ..." */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* O prazo (ícone + data). */
 .proximaPrazo {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-size: var(--text-sm);
   color: var(--on-surface-muted);
+  /* Nunca quebra a data em duas linhas. */
   white-space: nowrap;
 }
 
+/* O ícone do prazo não encolhe. */
 .proximaPrazo svg {
   flex-shrink: 0;
 }
 
+/* Prazo vencido: vermelho e mais forte. */
 .proximaPrazoAtrasado {
   color: var(--danger);
   font-weight: var(--weight-medium);

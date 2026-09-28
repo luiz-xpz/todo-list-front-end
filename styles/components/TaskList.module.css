@@ -1,3 +1,6 @@
+/* TaskList.module.css — a lista de cartões de tarefa. */
+
+/* Empilha os cartões na vertical, com espaço igual entre eles. */
 .lista {
   display: flex;
   flex-direction: column;

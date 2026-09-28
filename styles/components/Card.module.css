@@ -1,15 +1,25 @@
+/* Card.module.css — a superfície em "relevo" (estilo clay) que serve de
+ * moldura para formulários, listas e blocos de conteúdo. */
+
 .card {
+  /* Cor de fundo do cartão (um tom acima do fundo da página). */
   background: var(--surface);
+  /* Contorno fino e discreto. */
   border: 1px solid var(--outline);
+  /* Cantos bem arredondados. */
   border-radius: var(--radius-lg);
+  /* Sombra dupla (clara + escura) que dá a sensação de relevo. */
   box-shadow: var(--shadow-lg);
+  /* Espaço interno de 24px em todos os lados. */
   padding: var(--space-6);
 }
 
+/* SEM USO no momento: variação para cartões clicáveis (mãozinha no cursor). */
 .clickable {
   cursor: pointer;
 }
 
+/* Ao passar o mouse, o cartão sobe 2px (`translateY` negativo = para cima). */
 .clickable:hover {
   transform: translateY(-2px);
 }

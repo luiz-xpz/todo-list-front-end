@@ -1,19 +1,30 @@
+/* AuthenticatedLayout.module.css — a "moldura" da área logada: Sidebar + área
+ * de conteúdo. Mobile primeiro: empilhado (conteúdo em cima, menu embaixo);
+ * a partir de 768px vira duas colunas (menu à esquerda, conteúdo à direita). */
+
 /* `height` fixa (não `min-height`) — a `Sidebar` nunca deve crescer/encolher
  * com o conteúdo, sempre ocupa exatamente a altura da tela; é `.content`
  * quem rola por dentro quando a página é mais alta que a viewport. Mesmo
  * raciocínio do `ReaderLayout` do Lythra. */
 .wrapper {
+  /* 100vh = 100% da altura da janela do navegador. */
   height: 100vh;
+  /* Flexbox em coluna (padrão do mobile): filhos um embaixo do outro. */
   display: flex;
   flex-direction: column;
 }
 
+/* A área onde a página da rota atual é desenhada (`<main>`). */
 .content {
+  /* `flex: 1` = ocupa TODO o espaço vertical que sobrar. */
   flex: 1;
   /* `min-height: 0` cancela o `min-height: auto` padrão de item flex, que
    * senão impede o `overflow-y: auto` de funcionar. */
   min-height: 0;
+  /* Se o conteúdo for maior que a área, aparece uma barra de rolagem SÓ aqui
+   * (a Sidebar continua parada). */
   overflow-y: auto;
+  /* Também é flex em coluna, para as páginas poderem preencher a altura. */
   display: flex;
   flex-direction: column;
   /* Espaço pra `Sidebar` (barra inferior fixa no mobile) não cobrir o fim do
@@ -22,12 +33,15 @@
   padding-bottom: 96px;
 }
 
+/* Telas de 768px ou mais (tablet/desktop): layout em duas colunas. */
 @media (min-width: 768px) {
   .wrapper {
+    /* `row` coloca os filhos LADO A LADO: Sidebar à esquerda, conteúdo à direita. */
     flex-direction: row;
   }
 
   .content {
+    /* No desktop a Sidebar não fica mais embaixo, então não precisa do espaço extra. */
     padding-bottom: 0;
   }
 }
@@ -36,8 +50,10 @@
  * `PublicLayout.module.css` define (duplicado de propósito, ver comentário
  * em `AuthenticatedLayout.jsx`). */
 .skipLink {
+  /* Sai do fluxo normal e é posicionado por coordenadas. */
   position: absolute;
   top: 0;
+  /* Empurrado 9999px para a esquerda = invisível, mas ainda focável por Tab. */
   left: -9999px;
   z-index: 100;
   padding: var(--space-2) var(--space-4);
@@ -48,6 +64,7 @@
   text-decoration: none;
 }
 
+/* Ao receber foco (Tab), o link aparece no canto superior esquerdo. */
 .skipLink:focus {
   left: var(--space-4);
   top: var(--space-4);

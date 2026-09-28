@@ -1,12 +1,19 @@
+/* RecuperarSenhaForm.module.css — cartão da recuperação de senha. Serve para
+ * as duas telas do componente: o formulário e a mensagem de confirmação. */
+
+/* O cartão. */
 .card {
   width: 100%;
   max-width: 380px;
+  /* Empilha os elementos na vertical com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  /* Centraliza os textos (o formulário sobrescreve para a esquerda, abaixo). */
   text-align: center;
 }
 
+/* Título ("Recuperar senha" / "Verifique seu e-mail"). */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
@@ -14,13 +21,16 @@
   margin: 0;
 }
 
+/* Texto explicativo abaixo do título. */
 .mensagem {
   color: var(--on-surface-muted);
   font-size: var(--text-sm);
+  /* Altura de linha um pouco maior: leitura mais confortável. */
   line-height: var(--leading-normal);
   margin: 0;
 }
 
+/* O <form>: campos empilhados, alinhados à esquerda (rótulos e erros). */
 .formulario {
   display: flex;
   flex-direction: column;
@@ -28,11 +38,14 @@
   text-align: left;
 }
 
+/* Rodapé do cartão ("Voltar para o login"). */
 .rodape {
   font-size: var(--text-sm);
   margin: 0;
 }
 
+/* Vírgula = "estas DUAS regras compartilham o mesmo bloco": `.link` (link da
+ * tela de confirmação) e `.rodape a` (link do rodapé do formulário). */
 .link,
 .rodape a {
   color: var(--text-link);

@@ -15,25 +15,35 @@
  * Fase 1 (mesmo método, 8 degraus) — sem mudança aqui. `--leading-*` e
  * `--weight-display` alinhados aos valores exatos do Lythra agora.
  */
+
+/* Variáveis globais (disponíveis em todo o CSS via `var(--nome)`). */
 :root {
-  --font-display: system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+  /* Lista de fontes por ordem de preferência: o navegador usa a primeira que
+   * o sistema tiver instalada e, se nenhuma existir, cai em `sans-serif`. */
+  --font-display: system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif; /* títulos */
   --font-body:
-    system-ui, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif;
+    system-ui, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif; /* texto corrido */
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.125rem;
-  --text-lg: 1.375rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --text-3xl: 3rem; /* só usado em título de Landing (Fase 3) */
+  /* Escala de tamanhos de texto. `rem` é relativo ao tamanho de fonte do
+   * navegador (normalmente 16px): 1rem = 16px, 0.75rem = 12px. Usar `rem`
+   * respeita quem aumentou a fonte nas configurações de acessibilidade. */
+  --text-xs: 0.75rem; /* 12px — legendas, rótulos minúsculos */
+  --text-sm: 0.875rem; /* 14px — textos de apoio */
+  --text-base: 1rem; /* 16px — texto normal */
+  --text-md: 1.125rem; /* 18px */
+  --text-lg: 1.375rem; /* 22px */
+  --text-xl: 1.75rem; /* 28px — títulos de página */
+  --text-2xl: 2.25rem; /* 36px — números grandes dos cartões */
+  --text-3xl: 3rem; /* 48px — só usado em título de Landing (Fase 3) */
 
-  --leading-tight: 1.15;
+  /* Altura de linha (espaço vertical entre linhas de texto), sem unidade:
+   * é um MULTIPLICADOR do tamanho da fonte. Menor = mais apertado. */
+  --leading-tight: 1.15; /* títulos grandes */
   --leading-snug: 1.35;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.65;
+  --leading-normal: 1.5; /* padrão */
+  --leading-relaxed: 1.65; /* textos longos, mais arejados */
 
+  /* Espessura (peso) da fonte: 400 = normal, 700 = negrito. */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;

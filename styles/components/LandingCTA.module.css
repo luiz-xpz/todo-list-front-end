@@ -1,17 +1,24 @@
+/* LandingCTA.module.css — a chamada final da Landing: título + botão,
+ * centralizados. */
 
+/* A seção inteira. */
 .wrapper {
-
+  /* Flexbox em coluna: título em cima, botão embaixo. */
   display: flex;
   flex-direction: column;
+  /* Centraliza os dois na horizontal. */
   align-items: center;
   text-align: center;
   gap: var(--space-5);
+  /* Bastante respiro em cima/embaixo (48px) para destacar a chamada. */
   padding: var(--space-12) var(--space-4);
 }
 
+/* O título da chamada. */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-xl);
+  /* Remove a margem padrão do <h2>. */
   margin: 0;
 }

@@ -15,7 +15,11 @@
  * o papel semântico ("é um raio grande o bastante pra sempre virar pílula/
  * círculo"), que são idênticos.
  */
+
+/* Variáveis globais (disponíveis em todo o CSS via `var(--nome)`). */
 :root {
+  /* `border-radius` = quanto os cantos são arredondados. Quanto maior o
+   * valor, mais redondo. */
   --radius-sm: 16px; /* itens pequenos: badge, chip */
   --radius-md: 24px; /* botão, input, card pequeno */
   --radius-lg: 32px; /* card grande */
@@ -26,6 +30,9 @@
    * são calibradas pro FUNDO CLARO da paleta clay (branco pra luz, marrom
    * acastanhado pra sombra) — não funcionariam sobre um fundo escuro, é
    * por isso que esta troca de tema teve que vir junto da troca de cor. */
+  /* Formato de cada sombra: `deslocamento-x deslocamento-y desfoque cor`.
+   * A primeira (negativa, branca) é a "luz" no canto superior esquerdo; a
+   * segunda (positiva, marrom) é a "sombra" no canto inferior direito. */
   --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(174, 141, 112, 0.25);
   --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(174, 141, 112, 0.3);
   --shadow-lg:
@@ -37,9 +44,12 @@
   --shadow-inset:
     inset -4px -4px 8px rgba(255, 255, 255, 0.5), inset 4px 4px 8px rgba(174, 141, 112, 0.25);
 
+  /* Duração das animações/transições (ms = milissegundos). */
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 300ms;
+  /* Curvas de aceleração: como a animação "anda" ao longo do tempo
+   * (começa devagar, acelera, termina suave, etc.). */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
@@ -48,15 +58,24 @@
  * `body` agora usa um fundo CHAPADO (`--surface-page`), não o gradiente
  * diagonal roxo→rosa que existia desde antes da Fase 1 — o Lythra não usa
  * gradiente de fundo nenhum, é parte da mesma troca de identidade. */
+/* `*` = TODOS os elementos da página. */
 * {
+  /* `border-box` faz `width`/`height` INCLUÍREM padding e borda. Sem isso, um
+   * elemento de `width: 100%` com padding ficaria maior que a tela. */
   box-sizing: border-box;
 }
 
 body {
+  /* Remove a margem padrão de 8px que o navegador coloca em volta da página. */
   margin: 0;
+  /* Altura mínima = 100% da altura da janela: o fundo cobre a tela toda mesmo
+   * com pouco conteúdo. (`vh` = 1% da altura da janela.) */
   min-height: 100vh;
+  /* Cor de fundo da página inteira (creme). */
   background: var(--surface-page);
+  /* Cor padrão do texto (marrom escuro). */
   color: var(--on-surface);
+  /* Fonte padrão: herdada por todos os elementos que não definirem a sua. */
   font-family: var(--font-body);
 }
 
@@ -66,12 +85,18 @@ body {
  * equivalente, estilo por componente) — estritamente mais robusto, sem
  * conflito com nada que o Lythra define, por isso preservado. */
 * {
+  /* Quais propriedades animam suavemente quando mudam (ex.: cor no hover). */
   transition-property: background-color, border-color, color, box-shadow, transform, opacity;
+  /* Quanto tempo dura a animação. */
   transition-duration: var(--duration-base);
+  /* Com qual "ritmo" ela acontece. */
   transition-timing-function: var(--ease-standard);
 }
 
+/* `:focus-visible` = elemento com foco por TECLADO (Tab). Desenha um contorno
+ * bem visível para quem navega sem mouse saber onde está. */
 :focus-visible {
   outline: 2px solid var(--focus-ring);
+  /* Afasta o contorno 2px da borda do elemento, para não ficar "colado". */
   outline-offset: 2px;
 }

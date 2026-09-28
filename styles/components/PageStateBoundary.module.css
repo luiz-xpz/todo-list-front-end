@@ -1,5 +1,11 @@
+/* PageStateBoundary.module.css — o texto de status ("Carregando...") e a moldura
+ * do aviso de erro. */
+
+/* Bloco de status centralizado, em cor "apagada" para não chamar atenção. */
 .status {
+  /* Centraliza o texto horizontalmente. */
   text-align: center;
   color: var(--on-surface-muted);
+  /* Espaço interno generoso para o aviso "respirar". */
   padding: var(--space-6);
 }

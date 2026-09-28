@@ -1,3 +1,6 @@
+/* TermosDeUsoModal.module.css — a formatação do texto dos termos, exibido
+ * dentro do componente <Modal>. */
+
 /* Texto longo dentro de um `Modal` de altura livre — sem limite, o modal
  * inteiro cresceria até sair da tela, empurrando o botão de fechar pra fora
  * da área visível em telas menores. `max-height: 60vh` (relativo à
@@ -5,37 +8,48 @@
  * `overflow-y: auto` dá scroll só a ele — o cabeçalho do `Modal` (título +
  * fechar) continua sempre visível. Mesma técnica do Lythra. */
 .conteudo {
+  /* Empilha as seções com espaço entre elas. */
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   color: var(--on-surface);
   font-size: var(--text-sm);
   line-height: var(--leading-relaxed);
+  /* `vh` = 1% da altura da janela: 60vh = no máximo 60% da tela. */
   max-height: 60vh;
+  /* Barra de rolagem vertical só quando o texto passar do limite acima. */
   overflow-y: auto;
+  /* Espaço à direita para a barra de rolagem não encostar no texto. */
   padding-right: var(--space-2);
 }
 
+/* Remove a margem padrão dos parágrafos deste bloco (o espaçamento já vem do
+ * `gap`). `.conteudo p` = todo <p> dentro de `.conteudo`. */
 .conteudo p {
   margin: 0;
 }
 
+/* Título de cada seção ("1. O que é o ToDo List"). */
 .secao {
   font-family: var(--font-display);
   font-weight: var(--weight-semibold);
   font-size: var(--text-base);
   color: var(--on-surface);
+  /* `0 0 8px`: só margem embaixo, separando do texto da seção. */
   margin: 0 0 var(--space-2);
 }
 
+/* A lista de itens (<ul>) da seção "Dados que pedimos". */
 .lista {
   margin: var(--space-2) 0 0;
+  /* Recuo à esquerda: espaço para as bolinhas da lista. */
   padding-left: var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
 }
 
+/* O aviso final, em letra menor e separado por uma linha fina em cima. */
 .aviso {
   color: var(--on-surface-muted);
   font-size: var(--text-xs);

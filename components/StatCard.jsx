@@ -1,4 +1,6 @@
+// Superfície "vidro" reutilizável, usada como moldura do cartão.
 import { Card } from './Card'
+// Estilos exclusivos deste componente (CSS Module).
 import styles from '../styles/components/StatCard.module.css'
 
 /**
@@ -15,13 +17,19 @@ import styles from '../styles/components/StatCard.module.css'
  * @param {{ icon: import('react').ComponentType, label: string, value: number|string, tone?: 'neutral'|'primary'|'success'|'danger' }} props
  */
 function StatCard({ icon, label, value, tone = 'neutral' }) {
+  // Tag JSX precisa começar com maiúscula: guardamos o ícone recebido em `Icon`.
   const Icon = icon
   return (
     <Card className={styles.card}>
-      <span className={`${styles.iconWrapper} ${styles[tone]}`} aria-hidden="true">
+      {/* `styles[tone]` escolhe a classe de cor pelo NOME do tom (primary,
+       * success, danger). `?? ''` evita a palavra "undefined" na classe
+       * quando o tom é `neutral` (que não tem classe própria: usa a cor padrão). */}
+      <span className={`${styles.iconWrapper} ${styles[tone] ?? ''}`} aria-hidden="true">
         <Icon size={22} />
       </span>
-      <span className={`${styles.valor} ${styles[tone]}`}>{value}</span>
+      {/* O número grande, na mesma cor do ícone. */}
+      <span className={`${styles.valor} ${styles[tone] ?? ''}`}>{value}</span>
+      {/* O texto que explica o número (ex.: "Pendentes"). */}
       <span className={styles.label}>{label}</span>
     </Card>
   )

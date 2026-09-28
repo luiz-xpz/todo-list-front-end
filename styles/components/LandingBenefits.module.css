@@ -1,13 +1,23 @@
+/* LandingBenefits.module.css — seção "Por que usar": um cartão central com
+ * título e uma lista de benefícios, cada um com um ✓ verde. */
+
+/* A seção inteira, centralizada na página. */
 .secao {
+  /* Nunca mais larga que 680px (boa largura de leitura). */
   max-width: var(--container-narrow);
+  /* `margin: 0 auto` = 0 em cima/embaixo e AUTOMÁTICA nas laterais: o
+   * navegador divide o espaço que sobra e o bloco fica centralizado. */
   margin: 0 auto;
+  /* Respiro: 32px em cima/embaixo, 16px nas laterais. */
   padding: var(--space-8) var(--space-4);
 }
+/* O cartão: título e lista empilhados. */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
+/* Título da seção. */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
@@ -15,7 +25,9 @@
   margin: 0;
   text-align: center;
 }
+/* A lista (<ul>) de benefícios. */
 .lista {
+  /* Remove as bolinhas padrão (usamos nosso próprio ✓). */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -24,16 +36,20 @@
   gap: var(--space-3);
 }
 
+/* Cada benefício: ✓ + texto, lado a lado. */
 .item {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   color: var(--on-surface);
 }
+/* A bolinha verde com o ✓. */
 .check {
+  /* Não encolhe se o texto for longo. */
   flex-shrink: 0;
   width: 24px;
   height: 24px;
+  /* Centraliza o ícone dentro da bolinha. */
   display: inline-flex;
   align-items: center;
   justify-content: center;

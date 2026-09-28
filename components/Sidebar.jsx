@@ -1,7 +1,12 @@
+// Ícones de linha da biblioteca lucide-react (cada um é um componente React).
 import { BarChart3, CheckSquare, Home, LogOut } from 'lucide-react'
+// `Link` navega sem recarregar a página; `NavLink` é um Link que sabe sozinho
+// se aponta para a rota atual (ideal para menus).
 import { Link, NavLink } from 'react-router-dom'
 
+// Para chamar `logout()` da sessão.
 import { useAuth } from '../context/AuthContext'
+// Estilos exclusivos da Sidebar (CSS Module).
 import styles from '../styles/components/Sidebar.module.css'
 
 // Array de dados, não 3 blocos de JSX quase idênticos — mesmo raciocínio já
@@ -13,6 +18,9 @@ import styles from '../styles/components/Sidebar.module.css'
 // Ícones de linha (`lucide-react`, a mesma biblioteca do Lythra) no lugar de
 // emoji — emoji como ícone de navegação é inconsistente entre sistema
 // operacional/navegador e lê como "protótipo", não como produto acabado.
+//
+// Cada item: `rota` (URL de destino), `rotulo` (texto exibido) e `icon` (o
+// componente do ícone — guardamos a função, não o elemento `<Home />`).
 const ITENS = [
   { rota: '/dashboard', rotulo: 'Painel', icon: Home },
   { rota: '/tasks', rotulo: 'Tarefas', icon: CheckSquare },
@@ -33,6 +41,7 @@ const ITENS = [
  * como mais um item da mesma lista.
  */
 function Sidebar() {
+  // Só precisamos da ação de encerrar a sessão.
   const { logout } = useAuth()
 
   // Só `logout()` — sem `navigate()` explícito. Cheguei a tentar navegar pra
@@ -48,21 +57,31 @@ function Sidebar() {
   }
 
   return (
+    // `<nav>` + `aria-label`: região de navegação identificada para leitores de tela.
     <nav className={styles.nav} aria-label="Navegação principal">
+      {/* Marca do app: leva para a página inicial. */}
       <Link to="/" className={styles.marca}>
         ToDo List
       </Link>
 
       <ul className={styles.lista}>
+        {/* `map` transforma cada item do array ITENS em um <li> do menu. */}
         {ITENS.map(({ rota, rotulo, icon }) => {
+          // Um componente só pode ser usado como tag JSX se começar com letra
+          // MAIÚSCULA — por isso copiamos `icon` para a variável `Icon`.
           const Icon = icon
           return (
+            // `key` ajuda o React a identificar cada item da lista.
             <li key={rota}>
               <NavLink
                 to={rota}
+                // `end`: só fica "ativo" quando a URL é EXATAMENTE esta rota.
                 end
+                // Com função, `className` recebe `isActive` (true na rota atual)
+                // e devolve a classe base + a classe de destaque `.ativo`.
                 className={({ isActive }) => `${styles.item} ${isActive ? styles.ativo : ''}`}
               >
+                {/* `aria-hidden`: o ícone é decorativo, o texto já diz tudo. */}
                 <Icon size={20} aria-hidden="true" />
                 <span className={styles.itemRotulo}>{rotulo}</span>
               </NavLink>

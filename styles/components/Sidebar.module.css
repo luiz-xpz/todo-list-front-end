@@ -2,49 +2,69 @@
  * barra de ~72px de altura) — a partir de 768px vira sidebar em fluxo
  * normal, com a marca no topo. Mesma estrutura do `AppNavigation` do
  * Lythra, ver comentário lá pra o raciocínio completo do breakpoint. */
+
+/* O menu inteiro. No celular é uma barra colada no rodapé da tela. */
 .nav {
+  /* `fixed`: gruda na JANELA (não rola com a página). */
   position: fixed;
+  /* Colada nas bordas de baixo, esquerda e direita = barra de rodapé. */
   bottom: 0;
   left: 0;
   right: 0;
+  /* Fica acima do conteúdo da página. */
   z-index: 50;
   display: flex;
   align-items: center;
   padding: var(--space-2);
   background: var(--surface);
+  /* Linha fina separando a barra do conteúdo acima dela. */
   border-top: 1px solid var(--outline);
   box-shadow: var(--shadow-md);
 }
 
+/* A marca "ToDo List" fica ESCONDIDA no celular (falta espaço na barra). */
 .marca {
   display: none;
 }
 
+/* A lista de itens (<ul>) do menu. */
 .lista {
+  /* Ocupa todo o espaço da barra... */
   flex: 1;
   display: flex;
+  /* ...e distribui os itens com espaço igual ao redor de cada um. */
   justify-content: space-around;
+  /* Remove as bolinhas e o recuo padrão de uma lista. */
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Cada item do menu — serve tanto para os links (<a>) quanto para o botão
+ * "Sair" (<button>), por isso reseta a aparência nativa do botão. */
 .item {
   display: flex;
+  /* No celular: ícone EM CIMA, rótulo EMBAIXO. */
   flex-direction: column;
   align-items: center;
   gap: 2px;
   padding: var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--on-surface-muted);
+  /* Tira o sublinhado dos links. */
   text-decoration: none;
+  /* As 4 linhas abaixo "limpam" o visual padrão de um <button> para ele ficar
+   * igual aos links do menu. */
   appearance: none;
   background: none;
   border: none;
+  /* `inherit`: usa a mesma fonte do resto da página. */
   font: inherit;
   cursor: pointer;
 }
 
+/* Item da página atual: destacado na cor principal. `.item.ativo` = elemento
+ * que tem AS DUAS classes ao mesmo tempo. */
 .item.ativo {
   color: var(--primary);
 }
@@ -56,26 +76,34 @@
   flex-shrink: 0;
 }
 
+/* O texto do item (ex.: "Tarefas"), pequeno no celular. */
 .itemRotulo {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
 }
 
+/* Telas de 768px ou mais: a barra de rodapé vira uma coluna lateral. */
 @media (min-width: 768px) {
   .nav {
+    /* `static` = posição normal do fluxo (deixa de ser fixa no rodapé). */
     position: static;
+    /* Itens empilhados na vertical. */
     flex-direction: column;
+    /* `stretch` estica os filhos por toda a largura da coluna. */
     align-items: stretch;
     width: 220px;
+    /* Ocupa pelo menos a altura toda da janela. */
     min-height: 100vh;
     padding: var(--space-6) var(--space-4);
     gap: var(--space-6);
     background: var(--surface);
+    /* Troca a linha de cima por uma linha à DIREITA (separa do conteúdo). */
     border-top: none;
     border-right: 1px solid var(--outline);
     box-shadow: none;
   }
 
+  /* No desktop a marca aparece no topo da coluna. */
   .marca {
     display: block;
     font-family: var(--font-display);
@@ -86,19 +114,23 @@
   }
 
   .lista {
+    /* `initial` desfaz o `flex: 1` do mobile: a lista ocupa só o necessário. */
     flex: initial;
     flex-direction: column;
+    /* Itens começam no topo (em vez de distribuídos com espaço ao redor). */
     justify-content: flex-start;
     gap: var(--space-1);
   }
 
   .item {
+    /* Ícone e rótulo passam a ficar LADO A LADO, alinhados à esquerda. */
     flex-direction: row;
     justify-content: flex-start;
     gap: var(--space-3);
     padding: 10px 12px;
   }
 
+  /* Item ativo ganha um fundo (uma "pílula" atrás dele). */
   .item.ativo {
     background: var(--surface-raised);
   }

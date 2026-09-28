@@ -1,26 +1,36 @@
+/* CadastroForm.module.css — o cartão do formulário de cadastro: título, campos,
+ * caixa de aceite dos termos, mensagem de erro e link de rodapé. */
+
+/* O cartão do formulário. */
 .card {
+  /* Ocupa a largura disponível, mas nunca passa de 400px. */
   width: 100%;
   max-width: 400px;
+  /* Empilha título, formulário e rodapé com espaço entre eles. */
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
 
+/* Título "Criar conta". */
 .titulo {
   font-family: var(--font-display);
   font-weight: var(--weight-bold);
   font-size: var(--text-xl);
   text-align: center;
+  /* Remove a margem padrão do <h1>. */
   margin: 0;
   color: var(--text-heading);
 }
 
+/* O <form>: campos empilhados com espaço entre eles. */
 .formulario {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
+/* Bloco do aceite dos termos (a caixinha + o texto). */
 .termosCampo {
   display: flex;
   flex-direction: column;
@@ -32,6 +42,7 @@
  * telas estreitas, e alinhar ao TOPO mantém o checkbox ancorado junto da
  * primeira linha, em vez de flutuar no meio do bloco quando o texto quebra. */
 .termos {
+  /* Checkbox e texto lado a lado. */
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
@@ -39,21 +50,30 @@
   color: var(--on-surface-muted);
 }
 
+/* A caixinha de marcar. */
 .checkbox {
+  /* `accent-color` pinta o checkbox nativo com a cor da marca. */
   accent-color: var(--primary);
   width: 16px;
   height: 16px;
+  /* Não deixa a caixinha encolher quando o texto ao lado é longo. */
   flex-shrink: 0;
+  /* Pequeno ajuste para alinhar com a primeira linha do texto. */
   margin-top: 2px;
 }
 
+/* O botão "termos de uso": é um <button> que precisa PARECER um link no meio
+ * da frase. */
 .linkTermos {
+  /* Remove o visual nativo de botão. */
   appearance: none;
+  /* `inline`: flui junto com o texto da frase. */
   display: inline;
   background: none;
   border: none;
   margin: 0;
   padding: 0;
+  /* Usa a mesma fonte/tamanho do texto ao redor. */
   font: inherit;
   color: var(--text-link);
   text-decoration: underline;
@@ -64,17 +84,21 @@
   color: var(--text-link-hover);
 }
 
+/* SEM USO no momento (o erro de termos aparece em `.erroGeral`). Mantida para
+ * um eventual erro específico do campo de termos. */
 .erroTermos {
   color: var(--danger);
   font-size: var(--text-xs);
 }
 
+/* Mensagem de erro geral do formulário. */
 .erroGeral {
   color: var(--danger);
   font-size: var(--text-sm);
   margin: 0;
 }
 
+/* Rodapé do cartão ("Já tem conta? Entrar"). */
 .rodape {
   text-align: center;
   font-size: var(--text-sm);
@@ -82,6 +106,7 @@
   margin: 0;
 }
 
+/* Links dentro do rodapé. `.rodape a` = todo <a> dentro de `.rodape`. */
 .rodape a {
   color: var(--text-link);
 }

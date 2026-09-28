@@ -1,7 +1,10 @@
-import { Link} from 'react-router-dom'
+// `Link` navega sem recarregar; `useRouteError` devolve o erro capturado pela rota.
+import { Link, useRouteError } from 'react-router-dom'
 
 import { Card } from './Card'
+// Reaproveita as CLASSES do botão para o link ter a aparência de um botão.
 import buttonStyles from '../styles/components/Button.module.css'
+// Estilos exclusivos desta tela de erro (CSS Module).
 import styles from '../styles/components/RouteErrorBoundary.module.css'
 
 /**
@@ -11,7 +14,12 @@ import styles from '../styles/components/RouteErrorBoundary.module.css'
  * do React Router que devolve o erro capturado.
  */
 function RouteErrorBoundary() {
- 
+  // O erro que causou a falha da rota.
+  const erro = useRouteError()
+
+  // Em desenvolvimento, mostra o erro real no console pra facilitar o debug;
+  // em produção a pessoa vê só a mensagem amigável abaixo.
+  if (import.meta.env.DEV) console.error(erro)
 
   return (
     <div className={styles.wrapper}>

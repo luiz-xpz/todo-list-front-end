@@ -1,30 +1,52 @@
+/* Button.module.css — estilos do componente <Button>. Cada classe aqui é
+ * "local" a este arquivo (CSS Module): no JSX usamos `styles.button`,
+ * `styles.primary`, etc. O componente combina 3 classes: a base (`.button`),
+ * uma VARIANTE de cor (`.primary`/`.secondary`/`.ghost`/`.danger`) e um
+ * TAMANHO (`.sm`/`.md`/`.lg`). */
+
+/* Base compartilhada por TODOS os botões, qualquer variante ou tamanho. */
 .button {
+  /* `inline-flex`: o botão fica na linha (como texto) mas organiza o conteúdo
+   * por dentro com flexbox — assim ícone e texto ficam lado a lado. */
   display: inline-flex;
+  /* Centraliza o conteúdo na vertical. */
   align-items: center;
+  /* Centraliza o conteúdo na horizontal. */
   justify-content: center;
+  /* Espaço entre o ícone e o texto dentro do botão. */
   gap: var(--space-2);
   font-family: var(--font-display);
   font-weight: var(--weight-medium);
+  /* Remove a borda padrão do navegador (a aparência vem da cor de fundo). */
   border: none;
+  /* Cantos totalmente arredondados: formato de "pílula". */
   border-radius: var(--radius-full);
+  /* Mostra a "mãozinha" ao passar o mouse, indicando que é clicável. */
   cursor: pointer;
+  /* Animações suaves quando sombra, posição ou cor mudam (hover/clique). Cada
+   * linha é: propriedade + duração + curva de aceleração. */
   transition:
     box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-fast) var(--ease-out),
     background var(--duration-base) var(--ease-out);
 }
 
+/* Botão desabilitado (ex.: enquanto envia um formulário): fica "apagado" e o
+ * cursor vira o sinal de proibido. */
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* Contorno visível quando o botão recebe foco pelo TECLADO (Tab) — essencial
+ * para acessibilidade. */
 .button:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
 /* Tamanhos */
+/* `padding: vertical horizontal` — o espaço interno define o tamanho do botão. */
 .sm {
   padding: 6px 14px;
   font-size: var(--text-sm);
@@ -47,16 +69,22 @@
  * botão pill já é pequeno o bastante pra não precisar do par de sombras.
  */
 .primary {
+  /* Fundo coral (a ação principal da tela). */
   background: var(--primary);
+  /* Cor do texto com bom contraste sobre o coral. */
   color: var(--on-primary);
+  /* Sombra em relevo (efeito "clay"). */
   box-shadow: var(--shadow-md);
 }
 
+/* `:hover:not(:disabled)` = mouse por cima E botão habilitado. Escurece o coral. */
 .primary:hover:not(:disabled) {
   background: var(--primary-pressed);
   color: var(--on-primary);
 }
 
+/* `:active` = enquanto o botão está sendo clicado: troca a sombra por uma
+ * "afundada" e desloca 2px para baixo, como um botão físico. */
 .primary:active:not(:disabled) {
   box-shadow: var(--shadow-pressed);
   transform: translateY(2px);
@@ -70,6 +98,7 @@
   box-shadow: var(--shadow-md);
 }
 
+/* No hover só reafirmamos a cor do texto (mantém o contraste). */
 .secondary:hover:not(:disabled) {
   color: var(--on-secondary);
 }
@@ -82,15 +111,20 @@
 /* `ghost`: sem fundo próprio — usado dentro de cards, onde um contorno a mais
  * seria ruído visual */
 .ghost {
+  /* Fundo invisível: só o texto/ícone aparece. */
   background: transparent;
+  /* Cor "apagada" em repouso. */
   color: var(--on-surface-muted);
 }
 
+/* No hover ganha um fundo suave e o texto escurece, sinalizando a interação. */
 .ghost:hover:not(:disabled) {
   background: var(--surface);
   color: var(--on-surface);
 }
 
+/* `danger`: ação destrutiva (ex.: excluir). Mesma estrutura do `primary`, mas
+ * na cor de perigo. */
 .danger {
   background: var(--danger);
   color: var(--on-danger);

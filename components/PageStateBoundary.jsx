@@ -1,6 +1,9 @@
+// Ícone de alerta usado no estado de erro.
 import { AlertTriangle } from 'lucide-react'
 
+// Reaproveitado para mostrar a mensagem de erro com botão "Tentar novamente".
 import { EmptyState } from './EmptyState'
+// Estilos exclusivos deste componente (CSS Module).
 import styles from '../styles/components/PageStateBoundary.module.css'
 
 /**
@@ -32,23 +35,29 @@ import styles from '../styles/components/PageStateBoundary.module.css'
 function PageStateBoundary({
   carregando,
   erro,
+  // Valores padrão: `vazio` começa falso e a mensagem de loading tem um texto genérico.
   vazio = false,
   recarregar,
   mensagemCarregando = 'Carregando...',
   estadoVazio,
+  // `children` é o conteúdo "de verdade" da página, mostrado só no caso feliz.
   children,
 }) {
+  // 1º caso: a leitura ainda não terminou → mensagem de carregamento.
   if (carregando) {
     return <p className={styles.status}>{mensagemCarregando}</p>
   }
 
+  // 2º caso: a leitura falhou → mensagem de erro (com botão de tentar de novo).
   if (erro) {
     return (
+      // `role="alert"` faz leitores de tela anunciarem o erro imediatamente.
       <div className={styles.status} role="alert">
         <EmptyState
           icon={AlertTriangle}
           title="Algo deu errado"
           description="Não foi possível carregar os dados."
+          // Só mostra o botão se quem usou passou uma função `recarregar`.
           actionLabel={recarregar ? 'Tentar novamente' : undefined}
           onAction={recarregar}
         />
@@ -56,14 +65,18 @@ function PageStateBoundary({
     )
   }
 
+  // 3º caso (opcional): a leitura deu certo mas não há registros, e a página
+  // definiu um texto próprio para isso.
   if (vazio && estadoVazio) {
     return (
       <div className={styles.status}>
+        {/* Espalha (`...`) as propriedades de `estadoVazio` como props. */}
         <EmptyState {...estadoVazio} />
       </div>
     )
   }
 
+  // Caso feliz: mostra o conteúdo da página normalmente.
   return children
 }
 

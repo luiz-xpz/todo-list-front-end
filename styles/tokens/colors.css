@@ -18,6 +18,11 @@
  *   - branco sobre `danger` (#E2777A):    ~2.94:1 — falha
  *   - `on-surface` (#4A3B31) sobre as três: ~4.6:1, ~4.8:1, ~5.8:1 — passa AA
  */
+
+/* Variáveis globais (CSS custom properties): declaradas UMA vez aqui e usadas
+ * em todo o projeto com `var(--nome)`. Para mudar uma cor do app inteiro, só
+ * este arquivo precisa ser editado. Cores em hexadecimal: `#rrggbb`
+ * (vermelho, verde e azul, cada um de 00 a ff). */
 :root {
   /* ---- Neutros: fundo, superfície e texto -------------------------------
    * Paleta clay em tons terrosos quentes (creme/marrom) — as cores que
@@ -30,7 +35,8 @@
   --outline: #dcd0bf; /* bordas e divisores sutis */
 
   /* ---- Cores de marca ("primitivas") ------------------------------------
-   * Cada uma com seu par `on-<cor>` logo ao lado — nunca uma sem a outra. */
+   * Cada uma com seu par `on-<cor>` logo ao lado — nunca uma sem a outra.
+   * O par `on-<cor>` é a cor de TEXTO a usar POR CIMA da cor de fundo. */
   --primary: #ef8c6f; /* coral — ação principal */
   --primary-pressed: #d9755a; /* mesma cor, mais escura — hover/pressed */
   --on-primary: var(--on-surface); /* era branco — falha AA, ver nota acima */
@@ -47,7 +53,8 @@
 
   /* ---- Tokens semânticos -------------------------------------------------
    * Só aliases — nenhum valor novo, a camada de "intenção de uso" por cima
-   * dos primitivos acima. */
+   * dos primitivos acima. (`var(--x)` dentro de outra variável = "use o
+   * mesmo valor de --x".) */
   --text-heading: var(--on-surface);
   --text-body: var(--on-surface);
   --text-muted: var(--on-surface-muted);
