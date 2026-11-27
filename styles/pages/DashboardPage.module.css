@@ -1,149 +1,352 @@
-/* DashboardPage.module.css — o painel: saudação, 4 cartões de resumo e o
- * cartão "Próximas tarefas". */
 
-/* A página inteira, centralizada e com largura limitada. */
+/* ==========================================
+   DASHBOARD — PAINEL PRINCIPAL
+   ========================================== */
+
+/* Estrutura principal da página */
+
 .wrapper {
-  /* Nunca mais larga que 680px. */
-  max-width: var(--container-narrow);
-  /* `0 auto`: centraliza o bloco horizontalmente. */
-  margin: 0 auto;
   width: 100%;
-  padding: var(--space-8) var(--space-4);
-  /* Empilha os blocos com espaço entre eles. */
+  max-width: 960px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: var(--space-8, 32px) var(--space-4, 16px);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-6, 24px);
+  box-sizing: border-box;
 }
 
-/* Bloco da saudação ("Olá, Fulano!" + subtítulo). */
+/* ==========================================
+   CABEÇALHO E SAUDAÇÃO
+   ========================================== */
+
 .cabecalho {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-2, 8px);
 }
 
-/* Título da página. */
 .titulo {
   font-family: var(--font-display);
-  font-weight: var(--weight-bold);
-  font-size: var(--text-xl);
+  font-weight: var(--weight-bold, 700);
+  font-size: var(--text-xl, 24px);
+  color: var(--on-surface);
+  line-height: 1.3;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
-/* Subtítulo, em cor secundária. */
 .subtitulo {
+  font-size: var(--text-sm, 14px);
   color: var(--on-surface-muted);
+  line-height: 1.5;
   margin: 0;
 }
 
-/* Mobile first: 2 colunas (4 cards pequenos ficam apertados em 1 coluna só);
- * ganha a linha única a partir do tablet — mesmo padrão de
- * `LandingFeatures.module.css`. */
+/* ==========================================
+   CARTÕES DE ESTATÍSTICAS
+   ========================================== */
+
 .stats {
-  /* CSS Grid: layout em grade. */
   display: grid;
-  /* `repeat(2, 1fr)` = 2 colunas de largura igual. */
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4, 16px);
+  width: 100%;
+  min-width: 0;
 }
 
-/* Telas de 768px ou mais: os 4 cartões cabem numa única linha. */
-@media (min-width: 768px) {
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.stats > * {
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
 }
 
-/* O cartão "Próximas tarefas": cabeçalho + lista empilhados. */
+/* ==========================================
+   CARTÃO DE PRÓXIMAS TAREFAS
+   ========================================== */
+
 .proximasCard {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-4, 16px);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
-/* Linha do topo: título à esquerda, link "Ver todas" à direita. */
+/* Cabeçalho do cartão */
+
 .proximasCabecalho {
   display: flex;
   align-items: center;
-  /* Empurra título e link para as duas pontas. */
   justify-content: space-between;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-4, 16px);
 }
 
-/* Título "Próximas tarefas". */
 .proximasTitulo {
   font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-md);
+  font-weight: var(--weight-semibold, 600);
+  font-size: var(--text-md, 16px);
+  color: var(--on-surface);
+  line-height: 1.4;
   margin: 0;
 }
 
-/* Link "Ver todas →" (sem sublinhado até passar o mouse). */
+/* Link "Ver todas" */
+
 .verTodas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 8px;
   color: var(--primary);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-sm, 14px);
+  font-weight: var(--weight-medium, 500);
   text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-sm, 6px);
+  transition: opacity 0.2s ease;
 }
 
 .verTodas:hover {
   text-decoration: underline;
+  opacity: 0.85;
 }
 
-/* A lista (<ul>) de próximas tarefas. */
+.verTodas:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   LISTA DE PRÓXIMAS TAREFAS
+   ========================================== */
+
 .proximasLista {
-  /* Remove bolinhas e recuo padrão. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+  width: 100%;
+  min-width: 0;
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
 }
 
-/* Cada linha: prioridade | título | prazo. */
+/* Cada tarefa da lista */
+
 .proximaItem {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3);
+  gap: var(--space-3, 12px);
+  padding: var(--space-3, 12px);
+  min-width: 0;
+  width: 100%;
   background: var(--surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md, 12px);
+  box-sizing: border-box;
 }
 
-/* Título da tarefa: ocupa o espaço que sobrar e, se for longo demais, é cortado
- * com "..." em vez de quebrar a linha. */
+/* Impede que o badge seja espremido */
+
+.proximaItem > :first-child {
+  flex-shrink: 0;
+}
+
+/* Título da tarefa */
+
 .proximaTitulo {
-  /* `flex: 1` = ocupa todo o espaço restante entre badge e prazo. */
   flex: 1;
-  /* `min-width: 0` permite ao item encolher abaixo do tamanho do texto (necessário
-   * para o corte com reticências funcionar dentro de um flexbox). */
   min-width: 0;
-  /* As 3 linhas abaixo juntas = "texto em UMA linha; o que passar do espaço
-   * é escondido e termina com ..." */
+  font-size: var(--text-sm, 14px);
+  font-weight: var(--weight-medium, 500);
+  color: var(--on-surface);
+  line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* O prazo (ícone + data). */
+/* Prazo da tarefa */
+
 .proximaPrazo {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: var(--text-sm);
+  flex-shrink: 0;
+  gap: 6px;
+  font-size: var(--text-sm, 14px);
   color: var(--on-surface-muted);
-  /* Nunca quebra a data em duas linhas. */
   white-space: nowrap;
 }
 
-/* O ícone do prazo não encolhe. */
 .proximaPrazo svg {
   flex-shrink: 0;
 }
 
-/* Prazo vencido: vermelho e mais forte. */
+/* Prazo vencido */
+
 .proximaPrazoAtrasado {
   color: var(--danger);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-medium, 500);
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+   ========================================== */
+
+@media (max-width: 359px) {
+  .wrapper {
+    padding: 16px 10px;
+    gap: 16px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .titulo {
+    font-size: 20px;
+  }
+
+  .proximasCabecalho {
+    gap: 8px;
+  }
+
+  .proximasTitulo {
+    font-size: 15px;
+  }
+
+  .proximaItem {
+    flex-wrap: wrap;
+  }
+
+  .proximaTitulo {
+    flex: 1 1 80px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .proximaPrazo {
+    margin-left: auto;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — CELULARES
+   ========================================== */
+
+@media (min-width: 360px) and (max-width: 767px) {
+  .wrapper {
+    padding: 20px 12px;
+    gap: 20px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .proximasCabecalho {
+    gap: 10px;
+  }
+
+  .proximaItem {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .proximaTitulo {
+    flex: 1 1 100px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .proximaPrazo {
+    margin-left: auto;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TABLETS
+   ========================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wrapper {
+    max-width: 760px;
+    padding: 28px 20px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — DESKTOP
+   ========================================== */
+
+@media (min-width: 1024px) {
+  .wrapper {
+    max-width: 960px;
+    padding: 32px 24px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — TELAS GRANDES
+   ========================================== */
+
+@media (min-width: 1440px) {
+  .wrapper {
+    max-width: 1120px;
+    padding: 40px 28px;
+    gap: 28px;
+  }
+
+  .stats {
+    gap: 20px;
+  }
+
+  .proximaItem {
+    padding: 16px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVIDADE — ULTRAWIDE
+   ========================================== */
+
+@media (min-width: 1920px) {
+  .wrapper {
+    max-width: 1280px;
+    padding: 48px 32px;
+    gap: 32px;
+  }
+
+  .stats {
+    gap: 24px;
+  }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .verTodas {
+    transition: none;
+  }
 }
