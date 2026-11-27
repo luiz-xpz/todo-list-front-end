@@ -1,67 +1,37 @@
-/*
- * Cores — nesta fase, o pedido do usuário mudou de "mesmo MÉTODO do Lythra,
- * paleta própria" (Fase 1) para "mesmos TOKENS do Lythra, valor por valor".
- * Este arquivo é uma cópia fiel de `lythra/lythra_frontend/src/styles/
- * tokens/colors.css` — mesmos nomes, mesmos hexadecimais, mesma separação
- * primitivo/semântico, incluindo as 3 correções de contraste que o próprio
- * Lythra já havia feito (`on-primary`/`on-secondary`/`on-danger` usam
- * `on-surface`, não branco — branco sobre essas cores claras falha WCAG AA,
- * ver números abaixo). Isso significa abandonar de propósito a identidade
- * escura/glass que o app tinha antes (Fases 1-8): o Lythra é um tema CLARO
- * ("clay" — tons terrosos quentes), então esta troca não é só recolorir,
- * é trocar fundo escuro por claro em todo o produto.
- *
- * Contraste recalculado (fórmula de luminância relativa do WCAG), mesma
- * nota que o Lythra registra na origem:
- *   - branco sobre `primary` (#EF8C6F):   ~2.43:1 (mínimo AA: 4.5:1) — falha
- *   - branco sobre `secondary` (#8FB894): ~2.22:1 — falha
- *   - branco sobre `danger` (#E2777A):    ~2.94:1 — falha
- *   - `on-surface` (#4A3B31) sobre as três: ~4.6:1, ~4.8:1, ~5.8:1 — passa AA
- */
-
-/* Variáveis globais (CSS custom properties): declaradas UMA vez aqui e usadas
- * em todo o projeto com `var(--nome)`. Para mudar uma cor do app inteiro, só
- * este arquivo precisa ser editado. Cores em hexadecimal: `#rrggbb`
- * (vermelho, verde e azul, cada um de 00 a ff). */
+/* Identidade Truefy adaptada aos tokens semânticos do ToDo List. */
 :root {
-  /* ---- Neutros: fundo, superfície e texto -------------------------------
-   * Paleta clay em tons terrosos quentes (creme/marrom) — as cores que
-   * cobrem mais área de tela, por isso as mais "invisíveis" de todas. */
-  --background: #f3ece0; /* fundo mais distante — atrás de tudo */
-  --surface: #faf6ef; /* fundo de card/painel — uma camada acima do background */
-  --surface-raised: #fdfbf7; /* fundo de modal/dropdown — mais uma camada acima */
-  --on-surface: #4a3b31; /* texto principal sobre qualquer superfície neutra */
-  --on-surface-muted: #8a7a6b; /* texto secundário — mesma família, menor contraste de propósito */
-  --outline: #dcd0bf; /* bordas e divisores sutis */
-
-  /* ---- Cores de marca ("primitivas") ------------------------------------
-   * Cada uma com seu par `on-<cor>` logo ao lado — nunca uma sem a outra.
-   * O par `on-<cor>` é a cor de TEXTO a usar POR CIMA da cor de fundo. */
-  --primary: #ef8c6f; /* coral — ação principal */
-  --primary-pressed: #d9755a; /* mesma cor, mais escura — hover/pressed */
-  --on-primary: var(--on-surface); /* era branco — falha AA, ver nota acima */
-  --secondary: #8fb894; /* sálvia */
-  --on-secondary: var(--on-surface);
-  --accent: #f3c267; /* âmbar — destaque */
-  --on-accent: #4a3b31;
-  --success: #8fb894; /* mesmo valor de --secondary */
-  --on-success: var(--on-surface);
-  --warning: #f3c267; /* mesmo valor de --accent */
-  --on-warning: #4a3b31;
-  --danger: #e2777a; /* erro / ação destrutiva */
-  --on-danger: var(--on-surface);
-
-  /* ---- Tokens semânticos -------------------------------------------------
-   * Só aliases — nenhum valor novo, a camada de "intenção de uso" por cima
-   * dos primitivos acima. (`var(--x)` dentro de outra variável = "use o
-   * mesmo valor de --x".) */
+  --background: #eef7ff;
+  --surface: #f7fbff;
+  --surface-raised: #ffffff;
+  --on-surface: #2c5f94;
+  --on-surface-muted: #466586;
+  --outline: #bfd4e8;
+  --primary: #2c5f94;
+  --primary-pressed: #1f286c;
+  --on-primary: #eef7ff;
+  --secondary: #cee9ff;
+  --on-secondary: #1f286c;
+  --accent: #99b9ff;
+  --on-accent: #1f286c;
+  --success: #32664d;
+  --on-success: #ffffff;
+  --warning: #8a5b16;
+  --on-warning: #ffffff;
+  --danger: #a52f45;
+  --on-danger: #ffffff;
   --text-heading: var(--on-surface);
   --text-body: var(--on-surface);
   --text-muted: var(--on-surface-muted);
-  --text-link: var(--primary-pressed);
-  --text-link-hover: var(--primary);
+  --text-link: var(--primary);
+  --text-link-hover: var(--primary-pressed);
   --surface-page: var(--background);
   --surface-card: var(--surface);
   --border-subtle: var(--outline);
-  --focus-ring: var(--primary); /* contorno de foco de teclado */
+  --focus-ring: #424ca4;
+  --truefy-blue: #2c5f94;
+  --truefy-indigo: #424ca4;
+  --truefy-deep: #1f286c;
+  --truefy-light: #cee9ff;
+  --truefy-highlight: #99b9ff;
+  --truefy-gradient: linear-gradient(135deg, var(--truefy-blue), var(--truefy-indigo));
 }

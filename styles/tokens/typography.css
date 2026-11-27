@@ -1,3 +1,4 @@
+@import "@fontsource/tenor-sans/400.css";
 /*
  * Tipografia — a fidelidade de tokens pedida nesta fase (ver `colors.css`)
  * é sobre COR, não fonte: continua só a fonte do sistema operacional
@@ -20,9 +21,8 @@
 :root {
   /* Lista de fontes por ordem de preferência: o navegador usa a primeira que
    * o sistema tiver instalada e, se nenhuma existir, cai em `sans-serif`. */
-  --font-display: system-ui, ui-rounded, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif; /* títulos */
-  --font-body:
-    system-ui, -apple-system, 'Segoe UI', ui-sans-serif, sans-serif; /* texto corrido */
+  --font-display: 'Tenor Sans', ui-rounded, system-ui, sans-serif; /* títulos */
+  --font-body: Arial, ui-sans-serif, system-ui, sans-serif; /* texto corrido */
 
   /* Escala de tamanhos de texto. `rem` é relativo ao tamanho de fonte do
    * navegador (normalmente 16px): 1rem = 16px, 0.75rem = 12px. Usar `rem`

@@ -33,16 +33,16 @@
   /* Formato de cada sombra: `deslocamento-x deslocamento-y desfoque cor`.
    * A primeira (negativa, branca) é a "luz" no canto superior esquerdo; a
    * segunda (positiva, marrom) é a "sombra" no canto inferior direito. */
-  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(174, 141, 112, 0.25);
-  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(174, 141, 112, 0.3);
+  --shadow-sm: -4px -4px 8px rgba(255, 255, 255, 0.7), 4px 4px 8px rgba(44, 95, 148, 0.25);
+  --shadow-md: -8px -8px 16px rgba(255, 255, 255, 0.7), 8px 8px 16px rgba(44, 95, 148, 0.3);
   --shadow-lg:
-    -12px -12px 32px rgba(255, 255, 255, 0.6), 12px 12px 32px rgba(174, 141, 112, 0.35);
+    -12px -12px 32px rgba(255, 255, 255, 0.6), 12px 12px 32px rgba(44, 95, 148, 0.35);
   /* `inset`: sombra pra DENTRO — usada em estado "pressionado" (botão
    * clicado) ou "entalhado" (campo de texto), nunca em repouso. */
   --shadow-pressed:
-    inset -6px -6px 12px rgba(255, 255, 255, 0.5), inset 6px 6px 12px rgba(174, 141, 112, 0.3);
+    inset -6px -6px 12px rgba(255, 255, 255, 0.5), inset 6px 6px 12px rgba(44, 95, 148, 0.3);
   --shadow-inset:
-    inset -4px -4px 8px rgba(255, 255, 255, 0.5), inset 4px 4px 8px rgba(174, 141, 112, 0.25);
+    inset -4px -4px 8px rgba(255, 255, 255, 0.5), inset 4px 4px 8px rgba(44, 95, 148, 0.25);
 
   /* Duração das animações/transições (ms = milissegundos). */
   --duration-fast: 150ms;
@@ -100,3 +100,5 @@ body {
   /* Afasta o contorno 2px da borda do elemento, para não ficar "colado". */
   outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }

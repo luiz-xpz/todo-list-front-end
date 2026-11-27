@@ -23,3 +23,5 @@
 .clickable:hover {
   transform: translateY(-2px);
 }
+
+.card { min-width: 0; }

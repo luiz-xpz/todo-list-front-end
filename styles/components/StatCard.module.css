@@ -56,3 +56,12 @@
 .danger {
   color: var(--danger);
 }
+
+/* Truefy: cartões de resumo */
+.card { background: var(--truefy-gradient); border-color: var(--truefy-deep); min-width: 0; }
+.card .valor, .card .label { color: #eef7ff; }
+.card .iconWrapper { background: #eef7ff; color: var(--truefy-blue); }
+.card .iconWrapper.success { color: var(--success); }
+.card .iconWrapper.danger { color: var(--danger); }
+.card .valor.danger { color: #ffd3dc; }
+.card .valor.success { color: #cee9ff; }

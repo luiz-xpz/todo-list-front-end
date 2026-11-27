@@ -139,3 +139,10 @@
     font-size: var(--text-sm);
   }
 }
+
+/* Truefy */
+.nav { background: var(--truefy-blue); border-color: var(--truefy-deep); }
+.marca { color: var(--background); }
+.item { color: var(--truefy-light); }
+.item.ativo, .item:hover { color: #fff; background: var(--truefy-indigo); }
+.item:focus-visible { outline-color: var(--truefy-light); }
