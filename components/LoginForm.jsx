@@ -117,7 +117,7 @@ function LoginForm() {
 
       <p className={styles.rodape}>
         Não tem conta? <Link to="/cadastro">Cadastre-se</Link>
-      </p>
+      </p>  
 
       <p className={styles.rodape}>
         <Link to="/recuperar-senha">Esqueci minha senha</Link>
