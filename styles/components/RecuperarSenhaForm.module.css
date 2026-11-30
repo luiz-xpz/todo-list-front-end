@@ -55,3 +55,10 @@
 .rodape a:hover {
   color: var(--text-link-hover);
 }
+
+/* Erro que veio da API (ex.: o serviço de e-mail não respondeu). */ 
+.erroGeral { 
+  color: var(--danger); 
+  font-size: var(--text-sm); 
+  margin: 0; 
+} 

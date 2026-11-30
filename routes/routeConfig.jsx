@@ -11,6 +11,7 @@ import { LandingPage } from '../pages/LandingPage'
 import { LoginPage } from '../pages/LoginPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { RecuperarSenhaPage } from '../pages/RecuperarSenhaPage'
+import { RedefinirSenhaPage } from '../pages/RedefinirSenhaPage'
 import { SobrePage } from '../pages/SobrePage'
 import { TasksPage } from '../pages/TasksPage'
 // Guarda que só deixa passar quem está logado.
@@ -46,6 +47,7 @@ const routeConfig = [
       { path: '/login', element: <LoginPage /> },
       { path: '/cadastro', element: <CadastroPage /> },
       { path: '/recuperar-senha', element: <RecuperarSenhaPage /> },
+      { path: '/redefinir-senha', element: <RedefinirSenhaPage /> },
       { path: '/sobre', element: <SobrePage /> },
       // `*` casa com QUALQUER URL que nenhuma rota acima reconheceu → 404.
       { path: '*', element: <NotFoundPage /> },

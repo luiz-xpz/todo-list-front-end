@@ -1,4 +1,4 @@
-// `useState` guarda se o "envio" já aconteceu (para trocar a tela).
+// `useState` guarda a frase devolvida pela API e o erro do envio, se houver. 
 import { useState } from 'react'
 // React Hook Form: gerencia os campos do formulário sem um `useState` por campo.
 import { useForm } from 'react-hook-form'
@@ -11,6 +11,8 @@ import { z } from 'zod'
 import { Button } from './Button'
 import { Card } from './Card'
 import { Input } from './Input'
+// Pede à API o e-mail com o link de redefinição. 
+import { usuarioService } from '../services/usuarioService' 
 // Estilos exclusivos deste formulário (CSS Module).
 import styles from '../styles/components/RecuperarSenhaForm.module.css'
 
@@ -21,16 +23,16 @@ const esquema = z.object({
 })
 
 /**
- * 100% simulado — não existe `usuarioService.recuperarSenha` nem envio de
- * e-mail real (não faz sentido criar um método de service pra algo que não
- * tem o que fazer de verdade ainda). Só valida o formato do e-mail via Zod e
- * mostra a confirmação — mesmo comportamento não importa se o e-mail existe
- * ou não, de propósito (não revelar se um e-mail está cadastrado é prática
- * comum de segurança, mesmo aqui sendo só simulação).
+* Pede à API (`POST /usuarios/esqueci-senha`) um link de redefinição, que ela 
+ * envia por e-mail pelo Resend. A API responde a MESMA frase exista ou não a 
+ * conta — não revelar se um e-mail está cadastrado é prática de segurança —, 
+ * e a tela só repete essa frase. 
  */
 function RecuperarSenhaForm() {
-  // `false` = mostra o formulário; `true` = mostra a mensagem de confirmação.
-  const [enviado, setEnviado] = useState(false)
+// `null` = mostra o formulário; com a frase da API = mostra a confirmação. 
+  const [mensagem, setMensagem] = useState(null) 
+  // Erro do envio (ex.: o serviço de e-mail não respondeu → 503 da API). 
+  const [erroGeral, setErroGeral] = useState(null) 
 
   const {
     // `register` liga um campo ao formulário (devolve name/onChange/ref).
@@ -41,19 +43,24 @@ function RecuperarSenhaForm() {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(esquema) })
 
-  // Só é chamada se a validação passar. Como é simulado, apenas troca a tela.
-  async function aoSubmeter() {
-    setEnviado(true)
+  // Só é chamada se a validação passar: pede o link à API e mostra a resposta. 
+  async function aoSubmeter({ email }) { 
+    setErroGeral(null) 
+      try { 
+        const resposta = await usuarioService.solicitarRedefinicao(email) 
+        setMensagem(resposta.mensagem) 
+    } catch (erro) { 
+        setErroGeral(erro.message) 
+    } 
+
   }
 
   // Depois de enviar, mostra só a confirmação (retorno antecipado do componente).
-  if (enviado) {
+  if (mensagem) {
     return (
       <Card className={styles.card}>
         <h1 className={styles.titulo}>Verifique seu e-mail</h1>
-        <p className={styles.mensagem}>
-          Se esse e-mail estiver cadastrado, enviamos instruções pra redefinir sua senha.
-        </p>
+        <p className={styles.mensagem}>{mensagem}</p>
         <Link to="/login" className={styles.link}>
           Voltar para o login
         </Link>
@@ -79,6 +86,12 @@ function RecuperarSenhaForm() {
           // `{...register('email')}` espalha name/onChange/onBlur/ref no Input.
           {...register('email')}
         />
+         {erroGeral ? ( 
+          <p role="alert" className={styles.erroGeral}> 
+            {erroGeral} 
+          </p> 
+        ) : null} 
+
         <Button type="submit" variant="primary" disabled={isSubmitting}>
           {isSubmitting ? 'Enviando...' : 'Enviar instruções'}
         </Button>
